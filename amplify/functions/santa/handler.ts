@@ -102,7 +102,7 @@ export const handler = async (event: LambdaEvent) => {
         const budgetAmount = argNumber(event, 'budgetAmount');
         const currency = arg(event, 'currency').trim().toUpperCase() || 'AUD';
         if (!name || budgetAmount <= 0) {
-          return { ok: false, error: 'Give the exchange a name and a budget above zero.' };
+          return { ok: false, error: 'Type a game name and a money limit above zero.' };
         }
         const exchange = await client.models.Exchange.create({
           name,
@@ -133,14 +133,14 @@ export const handler = async (event: LambdaEvent) => {
         const city = arg(event, 'city').trim();
         const email = emailOf(event, event.arguments?.email).trim().toLowerCase();
         if (!joinCode || !name || !email) {
-          return { ok: false, error: 'Code, display name and email are needed to join.' };
+          return { ok: false, error: 'Type the code, your name and your email.' };
         }
         const exchanges = await client.models.Exchange.list({ filter: { joinCode: { eq: joinCode } } });
         if (exchanges.errors) return { ok: false, error: exchanges.errors.map((e) => e.message).join('; ') };
         const exchange = exchanges.data?.filter(Boolean)[0];
-        if (!exchange) return { ok: false, error: 'No exchange uses that code.' };
+        if (!exchange) return { ok: false, error: 'No game has that code.' };
         if (exchange.status !== 'open') {
-          return { ok: false, error: 'The draw already happened, so nobody new can join.' };
+          return { ok: false, error: 'Names are picked already. No one new can join.' };
         }
         const participants = await listParticipants(exchange.id);
         if (participants.some((p) => p.owner === sub || p.email === email)) {
@@ -165,13 +165,13 @@ export const handler = async (event: LambdaEvent) => {
           .filter(Boolean);
         const participants = await listParticipants(exchangeId);
         const mine = participants.find((p) => p.owner === sub);
-        if (!mine) return { ok: false, error: 'Join the exchange before setting exclusions.' };
+        if (!mine) return { ok: false, error: 'Join the game first.' };
         const invalid = excludedEmails.filter((e) => !participants.some((p) => p.email === e));
         if (invalid.length > 0) {
-          return { ok: false, error: `These emails are not in the exchange: ${invalid.join(', ')}` };
+          return { ok: false, error: `These people are not in the game: ${invalid.join(', ')}` };
         }
         if (excludedEmails.length >= participants.length - 1) {
-          return { ok: false, error: 'That excludes everyone, so no valid draw exists.' };
+          return { ok: false, error: 'You ticked everyone. Untick someone so names can be picked.' };
         }
         const updated = await client.models.Participant.update({ id: mine.id, excludedEmails });
         if (updated.errors) return { ok: false, error: updated.errors.map((e) => e.message).join('; ') };
@@ -181,15 +181,15 @@ export const handler = async (event: LambdaEvent) => {
       case 'drawAssignments': {
         const exchangeId = arg(event, 'exchangeId');
         const exchange = await getExchange(exchangeId);
-        if (!exchange) return { ok: false, error: 'No such exchange.' };
-        if (exchange.hostOwner !== sub) return { ok: false, error: 'Only the host can draw.' };
+        if (!exchange) return { ok: false, error: 'No game found.' };
+        if (exchange.hostOwner !== sub) return { ok: false, error: 'Only the host can pick names.' };
         const participants = await listParticipants(exchangeId);
         if (participants.length < 3) {
-          return { ok: false, error: 'A draw needs at least three people.' };
+          return { ok: false, error: 'At least three people are needed to pick names.' };
         }
         const existing = await listAssignments(exchangeId);
         if (existing.length > 0 || exchange.status === 'drawn') {
-          return { ok: false, error: 'The draw already happened.' };
+          return { ok: false, error: 'Names are picked already.' };
         }
         const people: DrawPerson[] = participants.map((p) => ({
           participantId: p.id,
@@ -198,7 +198,7 @@ export const handler = async (event: LambdaEvent) => {
         }));
         const pairs = drawSecretSanta(people);
         if (!pairs) {
-          return { ok: false, error: 'These exclusions leave no valid draw. Ask someone to loosen theirs.' };
+          return { ok: false, error: 'The ticked names block every pick. Ask a friend to untick one.' };
         }
         const byId = new Map(participants.map((p) => [p.id, p]));
         for (const pair of pairs) {
@@ -226,10 +226,10 @@ export const handler = async (event: LambdaEvent) => {
       case 'leaveExchange': {
         const exchangeId = arg(event, 'exchangeId');
         const exchange = await getExchange(exchangeId);
-        if (!exchange) return { ok: false, error: 'No such exchange.' };
+        if (!exchange) return { ok: false, error: 'No game found.' };
         const participants = await listParticipants(exchangeId);
         const mine = participants.find((p) => p.owner === sub);
-        if (!mine) return { ok: false, error: 'You are not in this exchange.' };
+        if (!mine) return { ok: false, error: 'You are not in this game.' };
         const assignments = await listAssignments(exchangeId);
         const hadDraw = assignments.length > 0;
 
@@ -278,7 +278,7 @@ export const handler = async (event: LambdaEvent) => {
             }));
             const pairs = drawSecretSanta(people);
             if (!pairs) {
-              return { ok: false, error: 'After this dropout the exclusions allow no valid draw.' };
+              return { ok: false, error: 'After this person left, the ticked names block every pick.' };
             }
             const byId = new Map(remaining.map((p) => [p.id, p]));
             for (const row of assignments.filter((a) => a.giverParticipantId !== mine.id)) {
@@ -310,13 +310,13 @@ export const handler = async (event: LambdaEvent) => {
       case 'myAssignment': {
         const exchangeId = arg(event, 'exchangeId');
         const exchange = await getExchange(exchangeId);
-        if (!exchange) return { ok: false, error: 'No such exchange.' };
+        if (!exchange) return { ok: false, error: 'No game found.' };
         if (exchange.status !== 'drawn') {
           return { ok: true, drawn: false, budgetAmount: exchange.budgetAmount, currency: exchange.currency };
         }
         const assignments = await listAssignments(exchangeId);
         const mine = assignments.find((a) => (a.giverOwners ?? []).includes(sub));
-        if (!mine) return { ok: false, error: 'You are not part of this draw.' };
+        if (!mine) return { ok: false, error: 'You are not in this game.' };
         const wishlist = await listWishlist(mine.receiverParticipantId);
         return {
           ok: true,
@@ -334,7 +334,7 @@ export const handler = async (event: LambdaEvent) => {
       }
 
       default:
-        return { ok: false, error: 'Unknown request.' };
+        return { ok: false, error: 'Something went wrong. Try again.' };
     }
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'Unexpected error.' };

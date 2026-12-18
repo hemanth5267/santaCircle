@@ -140,7 +140,7 @@ export default function App() {
         setMessage(payload.error);
       }
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : 'Could not load the exchange.');
+      setMessage(err instanceof Error ? err.message : 'Could not load the game.');
     }
   }, [exchangeId, sub]);
 
@@ -160,7 +160,7 @@ export default function App() {
       return;
     }
     if (!payload || payload.ok !== true) {
-      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not create the exchange.');
+      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not start the game.');
       return;
     }
     const ex = payload.exchange as { id?: string } | undefined;
@@ -200,7 +200,7 @@ export default function App() {
     const result = await client.mutations.setExclusions({ exchangeId, excludedEmails: next });
     const payload = parseJsonResult(result.data);
     if (!payload || payload.ok !== true) {
-      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not save exclusions.');
+      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not save your ticked names.');
       return;
     }
     setExcludedEmails(next);
@@ -210,7 +210,7 @@ export default function App() {
     const result = await client.mutations.drawAssignments({ exchangeId });
     const payload = parseJsonResult(result.data);
     if (!payload || payload.ok !== true) {
-      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not draw.');
+      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not pick names.');
       return;
     }
     await refresh();
@@ -220,7 +220,7 @@ export default function App() {
     const result = await client.mutations.leaveExchange({ exchangeId });
     const payload = parseJsonResult(result.data);
     if (!payload || payload.ok !== true) {
-      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not leave.');
+      setMessage(typeof payload?.error === 'string' ? payload.error : 'Could not leave the game.');
       return;
     }
     localStorage.removeItem(EXCHANGE_KEY);
@@ -275,25 +275,25 @@ export default function App() {
       {!exchangeId && (
         <section className="cards">
           <div className="card">
-            <h2>Start an exchange</h2>
-            <p>You become the host. Share the code it gives you.</p>
+            <h2>Start a new game</h2>
+            <p>You will be the host. You get a code to share.</p>
             <label>
-              Name
-              <input value={hostName} onChange={(e) => setHostName(e.target.value)} placeholder="The Sydney Squad" />
+              Game name
+              <input value={hostName} onChange={(e) => setHostName(e.target.value)} placeholder="Our friends group" />
             </label>
             <label>
-              Budget
+              Money limit per gift
               <input value={hostBudget} onChange={(e) => setHostBudget(e.target.value)} inputMode="numeric" />
             </label>
             <label>
-              Currency
+              Money type (AUD, USD...)
               <input value={hostCurrency} onChange={(e) => setHostCurrency(e.target.value)} />
             </label>
-            <button onClick={() => void createExchange()}>Create exchange</button>
+            <button onClick={() => void createExchange()}>Create the game</button>
           </div>
 
           <div className="card">
-            <h2>Join an exchange</h2>
+            <h2>Join a game</h2>
             <p>Ask the host for the code.</p>
             <label>
               Code
@@ -316,14 +316,12 @@ export default function App() {
         <section className="cards">
           <div className="card">
             <h2>{exchange.name}</h2>
-            <p>
-              Budget: {exchange.currency} {exchange.budgetAmount}
-            </p>
-            {isHost && <p className="code">Join code: {exchange.joinCode}</p>}
-            <p>Status: {drawn ? 'Drawn' : 'Open'}</p>
+            <p>Spend up to: {exchange.currency} {exchange.budgetAmount}</p>
+            {isHost && <p className="code">Code to share: {exchange.joinCode}</p>}
+            <p>{drawn ? 'Names are picked.' : 'Names are not picked yet.'}</p>
             {isHost && !drawn && (
               <button className="primary" onClick={() => void drawNow()}>
-                Draw names now
+                Pick names now
               </button>
             )}
             <button className="ghost" onClick={() => void refresh()}>
@@ -331,7 +329,7 @@ export default function App() {
             </button>
             {me && (
               <button className="danger" onClick={() => void leaveNow()}>
-                Drop out of this exchange
+                Leave this game
               </button>
             )}
           </div>
@@ -347,7 +345,7 @@ export default function App() {
             </ul>
             {me && !drawn && (
               <>
-                <h3>Do not pair me with</h3>
+                <h3>Do not pick me for</h3>
                 <ul className="exclusions">
                   {participants
                     .filter((p) => p.id !== me.id)
@@ -370,8 +368,8 @@ export default function App() {
 
           {me && (
             <div className="card">
-              <h2>My wishlist</h2>
-              <p>Only the person who draws you sees this.</p>
+              <h2>My gift wishes</h2>
+              <p>Only the person who gets you sees this list.</p>
               <ul className="wishlist">
                 {wishlist.map((w) => (
                   <li key={w.id}>
@@ -395,13 +393,13 @@ export default function App() {
 
           {me && drawn && assignment?.receiver && (
             <div className="card highlight">
-              <h2>You are giving to</h2>
+              <h2>You give a gift to</h2>
               <p className="receiver">
                 {assignment.receiver.name}
                 {assignment.receiver.city ? ` — ${assignment.receiver.city}` : ''}
               </p>
-              <p>Contact: {assignment.receiver.email}</p>
-              <h3>Their wishlist</h3>
+              <p>Write to them at: {assignment.receiver.email}</p>
+              <h3>What they want</h3>
               <ul className="wishlist">
                 {(assignment.wishlist ?? []).map((w, i) => (
                   <li key={i}>{w}</li>
