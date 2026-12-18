@@ -1,40 +1,32 @@
-# Secret Santa, Sorted 🎄
+# React + TypeScript + Vite
 
-A secure Secret Santa gift exchange platform for friends and groups across different cities, powered by AWS.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Problem Statement
+Currently, two official plugins are available:
 
-Organizing a Secret Santa gift exchange becomes difficult when participants live in different cities. Managing budgets, private wishlists, restricted pairings, and last-minute dropouts can be challenging.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Our Solution
+## React Compiler
 
-Secret Santa, Sorted aims to make gift exchanges simple and secure by allowing participants to:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Create and join gift exchange groups.
-- Set a common gift budget.
-- Share private wishlists.
-- Receive Secret Santa assignments privately.
-- Handle restricted pairings and participant dropouts.
+## Expanding the Oxlint configuration
 
-## Planned AWS Technology Stack
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-- AWS Amplify
-- Amazon Cognito
-- AWS Lambda
-- Amazon DynamoDB
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
 
-## Project Status
-
-Planning and development.
-
-## Team
-
-Team members and contributions will be added here.
-
-## AI Tools Used
-
-To be updated during development.
-
-## License
-
-To be finalized.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

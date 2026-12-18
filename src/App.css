@@ -1,0 +1,160 @@
+.santa {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+  color: #000;
+}
+
+.santa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: #000;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fff;
+  color: #000;
+}
+
+.card.highlight {
+  border-color: #b3001b;
+  background: #ffe9ec;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.card input[type='text'],
+.card input:not([type]) {
+  padding: 0.5rem;
+  border: 1px solid #000;
+  border-radius: 8px;
+  color: #000;
+  background: #fff;
+}
+
+.card button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #b3001b;
+  background: #b3001b;
+  color: #fff;
+  cursor: pointer;
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.card button.ghost {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+.card button.danger {
+  background: #fff;
+  color: #b3001b;
+  border-color: #b3001b;
+}
+
+.card button.linkish {
+  background: none;
+  border: none;
+  color: #b3001b;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.santa-header button.ghost {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.code {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  color: #b3001b;
+  font-weight: 700;
+}
+
+.people,
+.exclusions,
+.wishlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #000;
+  border-radius: 8px;
+  color: #000;
+  background: #fff;
+}
+
+.receiver {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #b3001b;
+}
+
+.santa-message {
+  color: #b3001b;
+  font-weight: 600;
+}
+
+.confirm-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.confirm-link {
+  background: none;
+  border: none;
+  color: #b3001b;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card.highlight {
+    transition: border-color 0.3s ease;
+  }
+}
