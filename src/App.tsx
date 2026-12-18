@@ -4,6 +4,17 @@ import { fetchAuthSession, fetchUserAttributes } from 'aws-amplify/auth';
 import { generateClient } from 'aws-amplify/data';
 import type { Schema } from '../amplify/data/resource';
 import './App.css';
+import { Atmosphere } from './components/Atmosphere';
+import { ConfirmDialog, type ConfirmKind } from './components/ConfirmDialog';
+import { Footer } from './components/Footer';
+import { GameLobbyView } from './components/GameLobbyView';
+import { Header, type GameTab } from './components/Header';
+import { HomeView } from './components/HomeView';
+import { PersonView } from './components/PersonView';
+import { PlayersView } from './components/PlayersView';
+import { LobbySkeleton } from './components/Skeleton';
+import { Toast, type ToastMessage } from './components/Toast';
+import { WishesView } from './components/WishesView';
 
 const client = generateClient<Schema>();
 const CURRENCIES = ['AUD', 'USD', 'INR', 'EUR', 'GBP'];
@@ -68,6 +79,10 @@ function revisionKey(exchangeId: string) {
   return `santa.rev.${exchangeId}`;
 }
 
+function userExchangeKey(userSub: string) {
+  return `${EXCHANGE_KEY}.${userSub}`;
+}
+
 export default function App() {
   const { signOut, user } = useAuthenticator();
   const [sub, setSub] = useState('');
@@ -79,11 +94,14 @@ export default function App() {
   const [excludedEmails, setExcludedEmails] = useState<string[]>([]);
   const [assignment, setAssignment] = useState<AssignmentPayload | null>(null);
   const [drawn, setDrawn] = useState(false);
-  const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+  const [hostFlag, setHostFlag] = useState(false);
+  const [bannerCode, setBannerCode] = useState<string | null>(null);
+  const [message, setMessage] = useState<ToastMessage | null>(null);
   const [busy, setBusy] = useState(false);
   const [changedNotice, setChangedNotice] = useState(false);
-  const [confirmKind, setConfirmKind] = useState<'draw' | 'leave' | 'remove' | null>(null);
+  const [confirmKind, setConfirmKind] = useState<ConfirmKind | null>(null);
   const [removeTarget, setRemoveTarget] = useState<ParticipantRow | null>(null);
+  const [tab, setTab] = useState<GameTab>('game');
 
   const [hostName, setHostName] = useState('');
   const [hostBudget, setHostBudget] = useState('50');
@@ -98,33 +116,45 @@ export default function App() {
   const [wishPrice, setWishPrice] = useState('');
 
   const me = useMemo(() => participants.find((p) => p.owner === sub) ?? null, [participants, sub]);
-  const isHost = Boolean(exchange?.hostOwner && exchange.hostOwner === sub);
+  const isHost = hostFlag || Boolean(exchange?.hostOwner && exchange.hostOwner === sub);
+  const shareCode = bannerCode ?? (isHost ? exchange?.joinCode ?? null : null);
+  const inGame = Boolean(exchangeId && exchange);
 
   useEffect(() => {
     void (async () => {
       const session = await fetchAuthSession();
-      setSub(session.userSub ?? session.tokens?.idToken?.payload.sub ?? '');
+      const nextSub = session.userSub ?? session.tokens?.idToken?.payload.sub ?? '';
+      setSub(nextSub);
+      if (nextSub) {
+        const savedForUser = localStorage.getItem(userExchangeKey(nextSub));
+        if (savedForUser) {
+          localStorage.setItem(EXCHANGE_KEY, savedForUser);
+          setExchangeId(savedForUser);
+        }
+      }
       const attrs = await fetchUserAttributes();
       setEmail(attrs.email ?? user?.signInDetails?.loginId ?? '');
-      setJoinName((n) => n || (attrs.name ?? user?.username ?? ''));
+      setJoinName((n) => n || (attrs.name ?? ''));
     })();
   }, [user]);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (opts?: { preserveMessage?: boolean }) => {
     if (!sub || !exchangeId) return;
     setBusy(true);
-    setMessage(null);
+    if (!opts?.preserveMessage) setMessage(null);
     try {
       const exchangeResult = await client.models.Exchange.get({ id: exchangeId });
       const ex = exchangeResult.data;
       if (!ex) {
         localStorage.removeItem(EXCHANGE_KEY);
+        localStorage.removeItem(userExchangeKey(sub));
         setExchangeId('');
         setExchange(null);
         setParticipants([]);
         setWishes([]);
         setAssignment(null);
         setDrawn(false);
+        setBannerCode(null);
         return;
       }
       setExchange({
@@ -137,6 +167,11 @@ export default function App() {
         status: ex.status,
         hostOwner: ex.hostOwner,
       });
+      const isExchangeDrawn = ex.status === 'drawn';
+      const isExchangeHost = Boolean(ex.hostOwner && ex.hostOwner === sub);
+      setDrawn(isExchangeDrawn);
+      if (isExchangeHost) setHostFlag(true);
+
       const peopleResult = await client.models.Participant.listParticipantsByExchange({ exchangeId });
       const people = (peopleResult.data ?? []).filter(Boolean) as ParticipantRow[];
       setParticipants(people);
@@ -148,16 +183,21 @@ export default function App() {
       } else {
         setWishes([]);
       }
+
+      if (!mine && isExchangeHost && isExchangeDrawn) {
+        setAssignment(null);
+        return;
+      }
+
       const mineResult = await client.queries.myAssignment({ exchangeId });
       if (mineResult.errors) {
         setMessage({ kind: 'error', text: mineResult.errors.map((e) => e.message).join('; ') });
-        setAssignment(null);
-        setDrawn(false);
         return;
       }
       const payload = parseJsonResult(mineResult.data);
       if (payload && payload.ok === true) {
-        setDrawn(payload.drawn === true);
+        setDrawn(payload.drawn === true || isExchangeDrawn);
+        if (typeof payload.isHost === 'boolean') setHostFlag(payload.isHost);
         setAssignment((payload as unknown as AssignmentPayload) ?? null);
         const revision = typeof payload.revision === 'number' ? payload.revision : 0;
         const seen = Number(localStorage.getItem(revisionKey(exchangeId)) ?? '0');
@@ -167,7 +207,7 @@ export default function App() {
         }
       } else if (payload && typeof payload.error === 'string') {
         setAssignment(null);
-        setDrawn(false);
+        if (!isExchangeDrawn) setDrawn(false);
         setMessage({ kind: 'error', text: payload.error });
       }
     } catch (err) {
@@ -205,11 +245,15 @@ export default function App() {
         setMessage({ kind: 'error', text: typeof payload?.error === 'string' ? payload.error : 'Could not start the game.' });
         return;
       }
-      const ex = payload.exchange as { id?: string } | undefined;
+      const ex = payload.exchange as { id?: string; joinCode?: string } | undefined;
       if (ex?.id) {
         localStorage.setItem(EXCHANGE_KEY, ex.id);
+        if (sub) localStorage.setItem(userExchangeKey(sub), ex.id);
+        setHostFlag(true);
+        if (ex.joinCode) setBannerCode(ex.joinCode);
         setExchangeId(ex.id);
-        setMessage({ kind: 'success', text: 'Game created. Share the code with your friends.' });
+        setTab('game');
+        setMessage({ kind: 'success', text: 'Game created. Share the code below with your friends.' });
       }
     } finally {
       setBusy(false);
@@ -241,10 +285,12 @@ export default function App() {
       const id = typeof payload.exchangeId === 'string' ? payload.exchangeId : '';
       if (id) {
         localStorage.setItem(EXCHANGE_KEY, id);
+        if (sub) localStorage.setItem(userExchangeKey(sub), id);
         setExchangeId(id);
       } else {
         await refresh();
       }
+      setTab('game');
       setMessage({ kind: 'success', text: 'You joined the game.' });
     } finally {
       setBusy(false);
@@ -278,8 +324,14 @@ export default function App() {
         setMessage({ kind: 'error', text: typeof payload?.error === 'string' ? payload.error : 'Could not pick names.' });
         return;
       }
-      setMessage({ kind: 'success', text: 'Names are picked. Everyone can now see their person.' });
-      await refresh();
+      await refresh({ preserveMessage: true });
+      setMessage({
+        kind: 'success',
+        text: me
+          ? 'Names are picked. Open the "My person" tab.'
+          : 'Names are picked. Players can now unwrap their matches.',
+      });
+      if (me) setTab('person');
     } finally {
       setBusy(false);
     }
@@ -292,11 +344,15 @@ export default function App() {
       const result = await client.mutations.leaveExchange({ exchangeId });
       const payload = parseJsonResult(result.data);
       if (!payload || payload.ok !== true) {
-        setMessage({ kind: 'error', text: typeof payload?.error === 'string' ? payload.error : 'Could not leave the game.' });
-        await refresh();
+        await refresh({ preserveMessage: true });
+        setMessage({
+          kind: 'error',
+          text: typeof payload?.error === 'string' ? payload.error : 'Could not leave the game.',
+        });
         return;
       }
       localStorage.removeItem(EXCHANGE_KEY);
+      if (sub) localStorage.removeItem(userExchangeKey(sub));
       localStorage.removeItem(revisionKey(exchangeId));
       setExchangeId('');
       setExchange(null);
@@ -304,7 +360,10 @@ export default function App() {
       setWishes([]);
       setAssignment(null);
       setDrawn(false);
+      setHostFlag(false);
+      setBannerCode(null);
       setChangedNotice(false);
+      setTab('game');
       setMessage({ kind: 'success', text: 'You left the game.' });
     } finally {
       setBusy(false);
@@ -365,20 +424,66 @@ export default function App() {
     }
   }
 
+  async function updateWish(
+    id: string,
+    payload: { title: string; link?: string; note?: string; price?: number },
+  ): Promise<boolean> {
+    setMessage(null);
+    setBusy(true);
+    try {
+      const result = await client.models.WishlistItem.update({
+        id,
+        title: payload.title,
+        link: payload.link ?? null,
+        note: payload.note ?? null,
+        price: payload.price ?? null,
+      });
+      if (result.errors) {
+        setMessage({ kind: 'error', text: result.errors.map((e) => e.message).join('; ') });
+        return false;
+      }
+      await refresh();
+      setMessage({ kind: 'success', text: 'Wish updated.' });
+      return true;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function removeWish(id: string) {
     await client.models.WishlistItem.delete({ id });
     await refresh();
   }
 
-  async function copyCode() {
-    const code = exchange?.joinCode ?? '';
-    if (!code) return;
+  async function copyCode(code: string): Promise<boolean> {
     try {
       await navigator.clipboard.writeText(code);
       setMessage({ kind: 'success', text: 'Code copied.' });
+      return true;
     } catch {
       setMessage({ kind: 'error', text: 'Copy failed. Select the code by hand.' });
+      return false;
     }
+  }
+
+  function exitToHome() {
+    localStorage.removeItem(EXCHANGE_KEY);
+    if (sub) localStorage.removeItem(userExchangeKey(sub));
+    setExchangeId('');
+    setExchange(null);
+    setParticipants([]);
+    setWishes([]);
+    setAssignment(null);
+    setDrawn(false);
+    setHostFlag(false);
+    setBannerCode(null);
+    setChangedNotice(false);
+    setTab('game');
+  }
+
+  function handleSignOut() {
+    localStorage.removeItem(EXCHANGE_KEY);
+    signOut();
   }
 
   function confirmAction() {
@@ -390,287 +495,148 @@ export default function App() {
   const tooFewPlayers = participants.length < 3;
 
   return (
-    <main className="santa">
-      <header className="santa-header">
-        <h1>🎁 Secret Santa, Sorted</h1>
-        <button className="ghost" onClick={signOut}>
-          Sign out
-        </button>
-      </header>
+    <div className="site">
+      <Atmosphere scene={inGame ? tab : 'home'} />
 
-      <p className="santa-message" role="status" aria-live="polite">
-        {message ? (message.kind === 'error' ? `⚠ ${message.text}` : `✓ ${message.text}`) : ''}
-      </p>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {!exchangeId && (
-        <>
-          <section className="howto" aria-label="How it works">
-            <h2>How it works</h2>
-            <ol>
-              <li>The host starts a game and gets a six-letter code.</li>
-              <li>Friends join with that code and add their city.</li>
-              <li>Everyone writes wishes and ticks people they must not draw.</li>
-              <li>The host presses one button and the server picks names.</li>
-              <li>Each person sees only the one name they give to.</li>
-              <li>Someone dropped out? The server quietly fixes the picks.</li>
-            </ol>
-          </section>
+      <Header
+        inGame={inGame}
+        activeTab={tab}
+        onSelectTab={setTab}
+        onSignOut={handleSignOut}
+      />
 
-          <section className="cards">
-            <div className="card">
-              <h2>Start a new game</h2>
-              <p>You will be the host. You get a code to share.</p>
-              <label>
-                Game name
-                <input value={hostName} onChange={(e) => setHostName(e.target.value)} placeholder="Our friends group" />
-              </label>
-              <label>
-                Money limit per gift
-                <input value={hostBudget} onChange={(e) => setHostBudget(e.target.value)} inputMode="numeric" />
-              </label>
-              <label>
-                Money type
-                <select value={hostCurrency} onChange={(e) => setHostCurrency(e.target.value)}>
-                  {CURRENCIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Gift day (optional)
-                <input type="date" value={hostDate} onChange={(e) => setHostDate(e.target.value)} />
-              </label>
-              <button onClick={() => void startGame()} disabled={busy}>
-                Create the game
-              </button>
-            </div>
+      <Toast message={message} onDismiss={() => setMessage(null)} />
 
-            <div className="card">
-              <h2>Join a game</h2>
-              <p>Ask the host for the code.</p>
-              <label>
-                Code
-                <input
-                  value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value.toUpperCase().trim())}
-                  placeholder="A1B2C3"
-                  maxLength={6}
+      <main id="main-content" className="main-content" tabIndex={-1}>
+        {exchangeId && !exchange ? (
+          <LobbySkeleton />
+        ) : !inGame ? (
+          <HomeView
+            currencies={CURRENCIES}
+            busy={busy}
+            hostName={hostName}
+            setHostName={setHostName}
+            hostBudget={hostBudget}
+            setHostBudget={setHostBudget}
+            hostCurrency={hostCurrency}
+            setHostCurrency={setHostCurrency}
+            hostDate={hostDate}
+            setHostDate={setHostDate}
+            joinCode={joinCode}
+            setJoinCode={setJoinCode}
+            joinName={joinName}
+            setJoinName={setJoinName}
+            joinCity={joinCity}
+            setJoinCity={setJoinCity}
+            onStartGame={() => void startGame()}
+            onJoinGame={() => void joinGame()}
+          />
+        ) : (
+          <>
+            {tab === 'game' && exchange && (
+              <GameLobbyView
+                exchange={exchange}
+                participantCount={participants.length}
+                drawn={drawn}
+                isHost={isHost}
+                isParticipant={Boolean(me)}
+                shareCode={shareCode}
+                receiverName={assignment?.receiver?.name}
+                busy={busy}
+                tooFewPlayers={tooFewPlayers}
+                onRefresh={() => void refresh()}
+                onCopyCode={copyCode}
+                onOpenDrawConfirm={() => setConfirmKind('draw')}
+                onOpenLeaveConfirm={() => setConfirmKind('leave')}
+                onOpenPersonTab={() => setTab('person')}
+                onExitToHome={exitToHome}
+              />
+            )}
+
+            {tab === 'players' && exchange && (
+              <PlayersView
+                participants={participants}
+                hostOwner={exchange.hostOwner}
+                sub={sub}
+                meId={me?.id}
+                isHost={isHost}
+                drawn={drawn}
+                excludedEmails={excludedEmails}
+                busy={busy}
+                onToggleBan={toggleBan}
+                onRequestRemove={(player) => {
+                  setRemoveTarget(player);
+                  setConfirmKind('remove');
+                }}
+              />
+            )}
+
+            {tab === 'wishes' && exchange && (
+              me ? (
+                <WishesView
+                  currency={exchange.currency}
+                  wishes={wishes}
+                  busy={busy}
+                  wishTitle={wishTitle}
+                  setWishTitle={setWishTitle}
+                  wishLink={wishLink}
+                  setWishLink={setWishLink}
+                  wishNote={wishNote}
+                  setWishNote={setWishNote}
+                  wishPrice={wishPrice}
+                  setWishPrice={setWishPrice}
+                  onAddWish={() => void addWish()}
+                  onUpdateWish={updateWish}
+                  onRemoveWish={(id) => void removeWish(id)}
                 />
-              </label>
-              <label>
-                Your name
-                <input value={joinName} onChange={(e) => setJoinName(e.target.value)} />
-              </label>
-              <label>
-                Your city
-                <input value={joinCity} onChange={(e) => setJoinCity(e.target.value)} placeholder="Sydney" />
-              </label>
-              <button onClick={() => void joinGame()} disabled={busy}>
-                Join
-              </button>
-            </div>
-          </section>
-        </>
-      )}
-
-      {exchangeId && exchange && (
-        <section className="cards">
-          <div className="card">
-            <h2>{exchange.name}</h2>
-            <p>
-              Spend up to: {exchange.currency} {exchange.budgetAmount}
-            </p>
-            {exchange.exchangeDate ? <p>Gift day: {exchange.exchangeDate}</p> : null}
-            {isHost && (
-              <p className="code-row">
-                <span className="code">Code to share: {exchange.joinCode}</span>
-                <button className="linkish" onClick={() => void copyCode()}>
-                  Copy code
-                </button>
-              </p>
-            )}
-            <p>{drawn ? 'Names are picked.' : 'Names are not picked yet.'}</p>
-            {isHost && !drawn && (
-              <>
-                <button className="primary" disabled={busy || tooFewPlayers} onClick={() => setConfirmKind('draw')}>
-                  Pick names now
-                </button>
-                {tooFewPlayers && (
-                  <p className="hint">You need at least three players to pick names.</p>
-                )}
-              </>
-            )}
-            <button className="ghost" onClick={() => void refresh()} disabled={busy}>
-              {busy ? 'Loading…' : 'Refresh'}
-            </button>
-            {me && (
-              <button className="danger" onClick={() => setConfirmKind('leave')} disabled={busy}>
-                Leave this game
-              </button>
-            )}
-          </div>
-
-          <div className="card">
-            <h2>Players</h2>
-            {participants.length === 0 ? (
-              <p className="hint">No players yet. Share the code.</p>
-            ) : (
-              <ul className="people">
-                {participants.map((p) => (
-                  <li key={p.id}>
-                    <span>
-                      <strong>{p.name}</strong> {p.city ? `— ${p.city}` : ''}
-                    </span>
-                    {isHost && !drawn && p.owner !== sub && (
-                      <button
-                        className="linkish"
-                        onClick={() => {
-                          setRemoveTarget(p);
-                          setConfirmKind('remove');
-                        }}
-                      >
-                        remove
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {me && !drawn && (
-              <>
-                <h3>Do not pick me for</h3>
-                <p className="hint">Your tick means you will not give to that person.</p>
-                <ul className="exclusions">
-                  {participants
-                    .filter((p) => p.id !== me.id)
-                    .map((p) => (
-                      <li key={p.id}>
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={excludedEmails.includes(p.email)}
-                            onChange={() => toggleBan(p.email)}
-                          />
-                          {p.name}
-                        </label>
-                      </li>
-                    ))}
-                </ul>
-              </>
-            )}
-          </div>
-
-          {me && (
-            <div className="card">
-              <h2>My gift wishes</h2>
-              <p>Only the person who gets you sees this list.</p>
-              {wishes.length === 0 ? (
-                <p className="hint">No wishes yet. Add your first one below.</p>
               ) : (
-                <ul className="wishlist">
-                  {wishes.map((w) => (
-                    <li key={w.id}>
-                      <div>
-                        <strong>{w.title}</strong>
-                        {w.price ? <span> — about {w.price}</span> : null}
-                        {w.note ? <p className="hint">{w.note}</p> : null}
-                        {w.link ? (
-                          <p>
-                            <a href={w.link} target="_blank" rel="noreferrer">
-                              Open link
-                            </a>
-                          </p>
-                        ) : null}
-                      </div>
-                      <button className="linkish" onClick={() => void removeWish(w.id)}>
-                        remove
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <label>
-                What do you wish for?
-                <input value={wishTitle} onChange={(e) => setWishTitle(e.target.value)} placeholder="Warm socks" />
-              </label>
-              <label>
-                Link to it (optional)
-                <input value={wishLink} onChange={(e) => setWishLink(e.target.value)} placeholder="https://…" />
-              </label>
-              <label>
-                Note (optional)
-                <input value={wishNote} onChange={(e) => setWishNote(e.target.value)} placeholder="Size M" />
-              </label>
-              <label>
-                Rough price (optional)
-                <input value={wishPrice} onChange={(e) => setWishPrice(e.target.value)} inputMode="decimal" placeholder="25" />
-              </label>
-              <button onClick={() => void addWish()} disabled={busy}>
-                Add wish
-              </button>
-            </div>
-          )}
+                <section className="page-section" aria-labelledby="wishes-unjoined-title">
+                  <div className="page-heading-block">
+                    <h1 id="wishes-unjoined-title" className="page-title">
+                      My wishes
+                    </h1>
+                  </div>
+                  <article className="card card--locked">
+                    <p className="empty-state-text">
+                      Join this exchange with the host&apos;s invite code to create a wishlist.
+                    </p>
+                  </article>
+                </section>
+              )
+            )}
 
-          {me && drawn && assignment?.receiver && (
-            <div className="card highlight">
-              {changedNotice && <p className="notice">Your assignment changed. Here is your new person.</p>}
-              <h2>You give a gift to</h2>
-              <p className="receiver">
-                {assignment.receiver.name}
-                {assignment.receiver.city ? ` — ${assignment.receiver.city}` : ''}
-              </p>
-              <p>Write to them at: {assignment.receiver.email}</p>
-              <h3>What they want</h3>
-              {(assignment.wishlist ?? []).length === 0 ? (
-                <p className="hint">They have not written wishes yet.</p>
-              ) : (
-                <ul className="wishlist">
-                  {(assignment.wishlist ?? []).map((w, i) => (
-                    <li key={i}>
-                      <div>
-                        <strong>{w.title}</strong>
-                        {w.price ? <span> — about {w.price}</span> : null}
-                        {w.note ? <p className="hint">{w.note}</p> : null}
-                        {w.link ? (
-                          <p>
-                            <a href={w.link} target="_blank" rel="noreferrer">
-                              Open link
-                            </a>
-                          </p>
-                        ) : null}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-        </section>
-      )}
+            {tab === 'person' && exchange && (
+              <PersonView
+                key={`${exchange.id}-${assignment?.revision ?? 0}-${drawn ? 'drawn' : 'open'}`}
+                exchangeId={exchange.id}
+                currency={exchange.currency}
+                budgetAmount={exchange.budgetAmount}
+                isParticipant={Boolean(me)}
+                drawn={drawn}
+                assignment={assignment}
+                changedNotice={changedNotice}
+              />
+            )}
+          </>
+        )}
+      </main>
 
-      <footer className="santa-footer">The host cannot see assignments.</footer>
+      <Footer />
 
-      {confirmKind && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Please confirm">
-          <div className="modal">
-            <p>
-              {confirmKind === 'draw' && 'Pick names now? Everyone will see only their own person.'}
-              {confirmKind === 'leave' && 'Leave this game? Your wishes and ticks go away too.'}
-              {confirmKind === 'remove' && `Remove ${removeTarget?.name ?? 'this player'} from the game?`}
-            </p>
-            <div className="row">
-              <button className="primary" onClick={() => confirmAction()} disabled={busy}>
-                Yes, go ahead
-              </button>
-              <button className="ghost" onClick={() => setConfirmKind(null)} disabled={busy}>
-                No, go back
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </main>
+      <ConfirmDialog
+        kind={confirmKind}
+        targetName={removeTarget?.name}
+        busy={busy}
+        onConfirm={confirmAction}
+        onCancel={() => {
+          setConfirmKind(null);
+          setRemoveTarget(null);
+        }}
+      />
+    </div>
   );
 }
