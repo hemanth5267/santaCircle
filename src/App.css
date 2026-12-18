@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light;
+}
+
+.santa {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #000;
+}
+
+.santa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.santa-header h1 {
+  color: #b3001b;
+  margin: 0.25rem 0;
+}
+
+.howto {
+  border: 2px solid #000;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.howto h2,
+.card h2,
+.card h3 {
+  color: #b3001b;
+  margin: 0.25rem 0;
+}
+
+.howto ol {
+  margin: 0.5rem 0 0.5rem 1.25rem;
+  padding-left: 0.75rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+
+.card {
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #fff;
+  color: #000;
+}
+
+.card.highlight {
+  border-color: #b3001b;
+  background: #ffe9ec;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card input,
+.card select {
+  padding: 0.5rem;
+  border: 1px solid #000;
+  border-radius: 8px;
+  color: #000;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.card button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #b3001b;
+  background: #b3001b;
+  color: #fff;
+  cursor: pointer;
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.card button:disabled,
+.santa-header button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card button.ghost,
+.santa-header button.ghost {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+.card button.danger {
+  background: #fff;
+  color: #b3001b;
+  border-color: #b3001b;
+}
+
+.card button.linkish,
+.santa-header button.linkish {
+  background: none;
+  border: none;
+  color: #b3001b;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.santa-header button.ghost {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.code {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  color: #b3001b;
+  font-weight: 700;
+}
+
+.people,
+.exclusions,
+.wishlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.people li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wishlist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.35rem;
+}
+
+.wishlist p {
+  margin: 0.15rem 0 0;
+}
+
+.hint {
+  color: #000;
+  font-size: 0.85rem;
+  margin: 0.1rem 0;
+}
+
+.notice {
+  font-weight: 700;
+  color: #b3001b;
+}
+
+.receiver {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #b3001b;
+  margin: 0.2rem 0;
+}
+
+.santa-message {
+  min-height: 1.4rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.santa-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #000;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modal {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .santa {
+    padding: 0.75rem 0.75rem 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card button {
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card.highlight {
+    transition: border-color 0.3s ease;
+  }
+}
