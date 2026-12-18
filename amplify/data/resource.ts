@@ -8,6 +8,7 @@ const schema = a
       name: a.string().required(),
       budgetAmount: a.integer().required(),
       currency: a.string().default('AUD'),
+      exchangeDate: a.string(),
       joinCode: a.string().required(),
       status: a.enum(['open', 'drawn']),
       hostOwner: a.string().required(),
@@ -35,7 +36,10 @@ const schema = a
     .model({
       exchangeId: a.string().required(),
       participantId: a.string().required(),
-      content: a.string().required(),
+      title: a.string().required(),
+      link: a.string(),
+      note: a.string(),
+      price: a.float(),
       owner: a.string().required(),
     })
     .secondaryIndexes((index) => [index('participantId').queryField('listByParticipant')])
@@ -59,13 +63,14 @@ const schema = a
       allow.ownersDefinedIn('giverOwners').to(['read']), // only the giver can read their row
     ]),
 
-  // Host creates the exchange (server makes the join code).
+  // Host creates the game (server makes the join code).
   startExchange: a
     .mutation()
     .arguments({
       name: a.string().required(),
       budgetAmount: a.integer().required(),
       currency: a.string(),
+      exchangeDate: a.string(),
     })
     .returns(a.json())
     .handler(a.handler.function(santa))
@@ -95,7 +100,18 @@ const schema = a
     .handler(a.handler.function(santa))
     .authorization((allow) => [allow.authenticated()]),
 
-  // Host only: make the draw. Fails cleanly when exclusions make it impossible.
+  // Host only, before the draw: remove a player and their bans and wishes.
+  removePlayer: a
+    .mutation()
+    .arguments({
+      exchangeId: a.string().required(),
+      participantId: a.string().required(),
+    })
+    .returns(a.json())
+    .handler(a.handler.function(santa))
+    .authorization((allow) => [allow.authenticated()]),
+
+  // Host only: make the draw. Fails cleanly when bans make it impossible.
   drawAssignments: a
     .mutation()
     .arguments({ exchangeId: a.string().required() })
@@ -103,8 +119,9 @@ const schema = a
     .handler(a.handler.function(santa))
     .authorization((allow) => [allow.authenticated()]),
 
-  // A member leaves. If the draw already happened, the chain is repaired
-  // quietly: only the one giver whose person changed sees a new assignment.
+  // A player leaves. If the draw already happened, the cycle is repaired
+  // quietly with as few changed rows as possible; affected players are told
+  // their assignment changed, and nobody learns anything else.
   leaveExchange: a
     .mutation()
     .arguments({ exchangeId: a.string().required() })
