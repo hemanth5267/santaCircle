@@ -1,111 +1,257 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import './styles/tokens.css';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+  background-color: var(--bg-evergreen-start);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background: linear-gradient(165deg, var(--bg-evergreen-start) 0%, var(--bg-evergreen-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-on-dark);
+  overflow-x: clip;
+}
+
+#root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  text-align: left;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 0;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--color-cranberry);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+a:hover {
+  color: var(--color-cranberry-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Global accessible focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #FF4D5E;
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--surface-cream);
+  color: var(--text-on-cream);
+  border: 2px solid var(--color-gold);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ============================================
+   Atmosphere: Fixed evergreen backdrop, grain & snow
+   ============================================ */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmosphere-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% -5%, var(--glow-gold), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% 108%, var(--glow-cranberry), transparent 70%),
+    linear-gradient(165deg, var(--bg-evergreen-start) 0%, var(--bg-evergreen-end) 100%);
+}
+
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.atmosphere-photo {
+  --scene-opacity: 0.46;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--scene-opacity);
+}
+
+.atmosphere-photo--auth {
+  object-position: right bottom;
+  --scene-opacity: 0.56;
+}
+
+.atmosphere-photo--home {
+  object-position: 78% center;
+  --scene-opacity: 0.54;
+}
+
+.atmosphere-photo--game {
+  object-position: center 30%;
+  --scene-opacity: 0.52;
+}
+
+.atmosphere-photo--players {
+  object-position: center 60%;
+  --scene-opacity: 0.42;
+}
+
+.atmosphere-photo--wishes {
+  object-position: center;
+  --scene-opacity: 0.42;
+}
+
+.atmosphere-photo--person {
+  object-position: center 40%;
+  --scene-opacity: 0.46;
+}
+
+.atmosphere-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 24%, rgba(7, 7, 9, 0.52) 0%, rgba(7, 7, 9, 0.72) 100%),
+    linear-gradient(180deg, rgba(7, 7, 9, 0.52) 0%, rgba(7, 7, 9, 0.34) 45%, rgba(12, 6, 8, 0.68) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atmosphere-photo {
+    animation: scene-fade 360ms var(--ease-out) both;
+  }
+}
+
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: var(--scene-opacity);
+    transform: scale(1);
+  }
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -36px;
+  left: var(--x, 50%);
+  width: var(--size, 12px);
+  height: var(--size, 12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--opacity, 0.55);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+  will-change: transform;
+}
+
+.snowflake-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snow-layer {
+    display: block;
+  }
+
+  .snowflake {
+    animation: snowfall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -36px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), 52vh, 0) rotate(calc(var(--spin, 180deg) * 0.5));
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.6), 108vh, 0) rotate(var(--spin, 180deg));
+  }
 }

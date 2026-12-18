@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces & Backgrounds: Black + Red + Snow White */
+  --bg-evergreen-start: #070709;
+  --bg-evergreen-end: #14090C;
+  --bg-footer: #050507;
+  --bg-header: rgba(7, 7, 9, 0.88);
+  --glow-gold: rgba(255, 255, 255, 0.12);
+  --glow-cranberry: rgba(200, 30, 47, 0.26);
+
+  --surface-cream: #FFFFFF;
+  --surface-cream-elevated: #FFFFFF;
+  --surface-cream-muted: #F5F5F7;
+
+  /* Borders & Shadows */
+  --border-gold: rgba(200, 30, 47, 0.34);
+  --border-gold-subtle: rgba(255, 255, 255, 0.18);
+  --border-input: rgba(17, 19, 23, 0.22);
+  --border-input-hover: rgba(17, 19, 23, 0.44);
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.16), 0 16px 40px rgba(0, 0, 0, 0.46);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.16), 0 6px 16px rgba(200, 30, 47, 0.28);
+  --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  /* Brand Palette */
+  --color-cranberry: #C81E2F;
+  --color-cranberry-hover: #A81625;
+  --color-cranberry-active: #8A101C;
+  --color-gold: #FFFFFF;
+  --color-gold-deep: #C81E2F;
+  --color-accent-on-dark: #FF5A6B;
+  --color-blush: #FDECEF;
+  --color-success: #246A4C;
+  --color-success-tint: #E5F4EC;
+  --color-success-text: #164732;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #FFFFFF 0%, #FFE4E8 55%, #F8B4BD 100%);
+  --gradient-red: linear-gradient(135deg, #E0283B 0%, #C81E2F 55%, #9B1120 100%);
+  --gradient-avatar: linear-gradient(135deg, #16181D 0%, #C81E2F 100%);
+
+  /* Typography */
+  --text-on-cream: #111317;
+  --text-muted: #525866;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.8);
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing (8px scale) */
+  --space-0_5: 4px;
+  --space-1: 8px;
+  --space-1_5: 12px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+}
