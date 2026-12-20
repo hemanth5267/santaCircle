@@ -117,10 +117,7 @@ npm run build
 - Each teammate runs a separate sandbox stack.
 - Never commit `amplify_outputs.json`, `.amplify/`, `.env*` or `node_modules`.
 
-## Demo
-
-GitHub: https://github.com/hemanth5267/santaCircle
+## public link
 
 https://main.dt67ro65csob8.amplifyapp.com/
 
-[FILL IN: demo video link]
