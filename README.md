@@ -80,7 +80,6 @@ AI coding assistants were used to build this project: [FILL IN: Kiro, Antigravit
 | `public/santa` artwork | [FILL IN: source] | [FILL IN: licence or AI tool used] |
 | `public/snowman` artwork | [FILL IN: source] | [FILL IN: licence or AI tool used] |
 | `public/tree` artwork | [FILL IN: source] | [FILL IN: licence or AI tool used] |
-| `public/decor/candy-cane.png` | [FILL IN: source] | [FILL IN: licence or AI tool used] |
 | `public/backgrounds` artwork | [FILL IN: source] | [FILL IN: licence or AI tool used] |
 
 ## How bans work
@@ -119,6 +118,8 @@ npm run build
 - Never commit `amplify_outputs.json`, `.amplify/`, `.env*` or `node_modules`.
 
 ## Demo
+
+GitHub: https://github.com/hemanth5267/santaCircle
 
 https://main.dt67ro65csob8.amplifyapp.com/
 
