@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { HangingCandyCane } from './decor/HangingCandyCane';
 import { GamepadIcon, GiftIcon, HeartWishIcon, LogOutIcon, SantaSleighIcon, UsersIcon } from './Icons';
 
 export type GameTab = 'game' | 'players' | 'wishes' | 'person';
@@ -66,6 +67,8 @@ export function Header({ inGame, activeTab, onSelectTab, onSignOut }: HeaderProp
               </ul>
             </nav>
           )}
+
+          <HangingCandyCane />
 
           <button type="button" className="btn-signout" onClick={onSignOut}>
             <LogOutIcon size={15} />

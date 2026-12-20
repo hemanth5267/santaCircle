@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { Suspense, lazy, useState, type FormEvent } from 'react';
 import { AlertIcon, GiftIcon, SparkleIcon, UsersIcon } from './Icons';
 import { OrnamentDivider } from './OrnamentDivider';
+
+const SantaFlyover = lazy(() => import('./santa/SantaFlyover'));
 
 type HomeViewProps = {
   currencies: string[];
@@ -90,7 +92,11 @@ export function HomeView({
   }
 
   return (
-    <section className="page-section" aria-labelledby="home-title">
+    <section className="page-section page-section--home" aria-labelledby="home-title">
+      <Suspense fallback={null}>
+        <SantaFlyover />
+      </Suspense>
+
       <div className="page-heading-block">
         <span className="page-eyebrow">One Christmas Exchange</span>
         <h1 id="home-title" className="page-title">

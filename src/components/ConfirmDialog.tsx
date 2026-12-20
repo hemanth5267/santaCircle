@@ -1,17 +1,27 @@
 import { useEffect, useRef } from 'react';
-import { AlertIcon, SparkleIcon } from './Icons';
+import { AlertIcon, EyeIcon, LockIcon, SparkleIcon } from './Icons';
 
-export type ConfirmKind = 'draw' | 'leave' | 'remove';
+export type ConfirmKind = 'draw' | 'leave' | 'remove' | 'endGame' | 'deleteData' | 'complete';
 
 type ConfirmDialogProps = {
   kind: ConfirmKind | null;
   targetName?: string;
   busy: boolean;
+  drawingNames?: boolean;
   onConfirm: () => void;
+  onEndGameChoice?: (revealSantas: boolean) => void;
   onCancel: () => void;
 };
 
-export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  kind,
+  targetName,
+  busy,
+  drawingNames = false,
+  onConfirm,
+  onEndGameChoice,
+  onCancel,
+}: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
@@ -24,7 +34,6 @@ export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: C
       if (!dialog.open) {
         dialog.showModal();
       }
-      // Focus safe action on destructive confirmations; confirm on draw
       if (kind === 'draw') {
         confirmRef.current?.focus();
       } else {
@@ -35,7 +44,7 @@ export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: C
     }
   }, [kind]);
 
-  const isDestructive = kind === 'leave' || kind === 'remove';
+  const isDestructive = kind === 'leave' || kind === 'remove' || kind === 'deleteData';
 
   const copy = (() => {
     if (kind === 'draw') {
@@ -52,6 +61,30 @@ export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: C
         body: 'Your wishlist and exclusions will be removed. If names were already drawn, the server will quietly rebalance the pairings.',
         confirmLabel: 'Leave game',
         cancelLabel: 'Stay in game',
+      };
+    }
+    if (kind === 'deleteData') {
+      return {
+        title: 'Delete game data now?',
+        body: 'This permanently deletes assignments, wishlists, bans, and membership records immediately and cannot be undone.',
+        confirmLabel: 'Delete game data now',
+        cancelLabel: 'Keep for 7 days',
+      };
+    }
+    if (kind === 'endGame') {
+      return {
+        title: 'End this game?',
+        body: 'Ending a game cannot be undone — joining, leaving, wishlists, bans, and draws will be locked.',
+        confirmLabel: 'End game',
+        cancelLabel: 'Cancel',
+      };
+    }
+    if (kind === 'complete') {
+      return {
+        title: 'Mark this game as completed?',
+        body: 'You will leave this game and can start or join another one. Your Secret Santa and the person you buy for are not affected.',
+        confirmLabel: 'Confirm',
+        cancelLabel: 'Cancel',
       };
     }
     return {
@@ -86,7 +119,12 @@ export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: C
       }}
     >
       <div className="confirm-dialog-inner">
-        <div className={`confirm-dialog-badge ${isDestructive ? 'confirm-dialog-badge--danger' : ''}`} aria-hidden="true">
+        <div
+          className={`confirm-dialog-badge ${
+            isDestructive || kind === 'endGame' ? 'confirm-dialog-badge--danger' : ''
+          }`.trim()}
+          aria-hidden="true"
+        >
           {isDestructive ? <AlertIcon size={22} /> : <SparkleIcon size={22} />}
         </div>
         <h1 id="confirm-dialog-title" className="confirm-dialog-title">
@@ -95,26 +133,75 @@ export function ConfirmDialog({ kind, targetName, busy, onConfirm, onCancel }: C
         <p id="confirm-dialog-body" className="confirm-dialog-body">
           {copy.body}
         </p>
-        <div className="confirm-dialog-actions">
-          <button
-            ref={cancelRef}
-            type="button"
-            className="btn btn-secondary"
-            onClick={onCancel}
-            disabled={busy}
-          >
-            {copy.cancelLabel}
-          </button>
-          <button
-            ref={confirmRef}
-            type="button"
-            className={`btn ${isDestructive ? 'btn-danger-solid' : 'btn-primary'}`}
-            onClick={onConfirm}
-            disabled={busy}
-          >
-            {busy ? 'Working…' : copy.confirmLabel}
-          </button>
-        </div>
+
+        {kind === 'endGame' ? (
+          <div className="endgame-dialog-choices">
+            <button
+              type="button"
+              className="endgame-choice-btn endgame-choice-btn--reveal"
+              disabled={busy}
+              onClick={() => onEndGameChoice?.(true)}
+            >
+              <span className="endgame-choice-title">
+                <EyeIcon size={17} />
+                <span>{busy ? 'Ending game…' : 'End game and reveal Santas'}</span>
+              </span>
+              <span className="endgame-choice-desc">
+                Every player will see who their Secret Santa was.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="endgame-choice-btn endgame-choice-btn--secret"
+              disabled={busy}
+              onClick={() => onEndGameChoice?.(false)}
+            >
+              <span className="endgame-choice-title">
+                <LockIcon size={17} />
+                <span>{busy ? 'Ending game…' : 'End game, keep everything secret'}</span>
+              </span>
+              <span className="endgame-choice-desc">No reveal — pairings stay secret.</span>
+            </button>
+
+            <div className="confirm-dialog-actions">
+              <button
+                ref={cancelRef}
+                type="button"
+                className="btn btn-secondary"
+                onClick={onCancel}
+                disabled={busy}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="confirm-dialog-actions">
+            <button
+              ref={cancelRef}
+              type="button"
+              className="btn btn-secondary"
+              onClick={onCancel}
+              disabled={busy}
+            >
+              {copy.cancelLabel}
+            </button>
+            <button
+              ref={confirmRef}
+              type="button"
+              className={`btn ${isDestructive ? 'btn-danger-solid' : 'btn-primary'} ${kind === 'draw' && drawingNames ? 'is-spinning' : ''}`}
+              onClick={onConfirm}
+              disabled={busy}
+            >
+              {kind === 'draw' && drawingNames
+                ? 'Drawing names...'
+                : busy
+                  ? 'Working…'
+                  : copy.confirmLabel}
+            </button>
+          </div>
+        )}
       </div>
     </dialog>
   );

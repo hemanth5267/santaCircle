@@ -1,0 +1,375 @@
+/* ==========================================================
+   Players Tab Animated Christmas Tree (Players Tab Only)
+   Shared 440 x 600 stage; transform, opacity & drop-shadow only
+   ========================================================== */
+
+.xmas-tree-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 18;
+}
+
+.xmas-tree-anchor {
+  position: fixed;
+  right: 14px;
+  bottom: 0;
+  height: 316px;
+  width: 232px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 1101px - 1380px: fit cleanly in empty bottom-right margin without touching cards or footer text */
+@media (min-width: 1101px) and (max-width: 1380px) {
+  .xmas-tree-anchor {
+    right: 8px;
+    height: 292px;
+    width: 214px;
+  }
+}
+
+@media (min-width: 1480px) {
+  .xmas-tree-anchor {
+    right: 26px;
+    height: 336px;
+    width: 246px;
+  }
+}
+
+/* Tablet 881px - 1100px: compact corner behind cards */
+@media (min-width: 881px) and (max-width: 1100px) {
+  .xmas-tree-layer {
+    z-index: 1;
+  }
+
+  .xmas-tree-anchor {
+    right: 8px;
+    bottom: 0;
+    height: 158px;
+    width: 116px;
+    opacity: 0.92;
+  }
+}
+
+/* Mobile & small tablet (<= 880px): above bottom tabbar, behind main content cards */
+@media (max-width: 880px) {
+  .xmas-tree-layer {
+    z-index: 1;
+  }
+
+  .xmas-tree-anchor {
+    right: 8px;
+    bottom: 64px;
+    height: 152px;
+    width: 111px;
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-tree-anchor {
+    right: 4px;
+    bottom: 64px;
+    height: 142px;
+    width: 104px;
+    opacity: 0.88;
+  }
+}
+
+.xmas-tree-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 440 / 600;
+  pointer-events: none;
+}
+
+.xmas-layer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.xmas-layer-img--tree {
+  z-index: 2;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
+}
+
+.xmas-layer-img--gifts {
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
+}
+
+/* Warm floor light pool beneath pot & gifts */
+.xmas-floor-glow {
+  position: absolute;
+  left: 6%;
+  right: 4%;
+  bottom: -6px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    rgba(255, 214, 128, 0.42) 0%,
+    rgba(217, 178, 107, 0.2) 45%,
+    transparent 76%
+  );
+  z-index: 1;
+  animation: xmas-floor-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes xmas-floor-pulse {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ==========================================================
+   Star: soft behind halo, pulsing glow, twinkle scale, sparkle flash
+   ========================================================== */
+.xmas-star-halo {
+  position: absolute;
+  left: 54.3%;
+  top: 9.8%;
+  width: 34%;
+  aspect-ratio: 1 / 1;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 152, 0.62) 0%,
+    rgba(240, 217, 160, 0.24) 48%,
+    transparent 74%
+  );
+  z-index: 3;
+  animation: xmas-star-halo-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes xmas-star-halo-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate3d(-50%, -50%, 0) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.16);
+  }
+}
+
+.xmas-star-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: 54.3% 9.8%;
+  animation: xmas-star-twinkle 2.6s ease-in-out infinite;
+}
+
+.xmas-layer-img--star {
+  z-index: 5;
+}
+
+@keyframes xmas-star-twinkle {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(240, 217, 160, 0.72));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 18px rgba(255, 236, 168, 0.98));
+  }
+}
+
+.xmas-star-sparkle {
+  position: absolute;
+  left: 61%;
+  top: 3.5%;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  animation: xmas-star-sparkle-flash 4.2s ease-out infinite;
+}
+
+@keyframes xmas-star-sparkle-flash {
+  0%, 72%, 100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.25) rotate(22deg);
+  }
+  92% {
+    opacity: 0;
+    transform: scale(0.55) rotate(54deg);
+  }
+}
+
+/* ==========================================================
+   Blinking Fairy Bulbs + Bottom-to-Top 9s Chase Wave
+   ========================================================== */
+.xmas-bulbs-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.xmas-bulb-chase {
+  position: absolute;
+  width: 6.8%;
+  aspect-ratio: 53 / 72;
+  animation: xmas-chase-wave 9s ease-in-out infinite;
+}
+
+@keyframes xmas-chase-wave {
+  0%, 100%, 16% {
+    filter: brightness(1);
+    opacity: 0.92;
+  }
+  8% {
+    filter: brightness(1.45) drop-shadow(0 0 10px rgba(255, 244, 214, 0.9));
+    opacity: 1;
+  }
+}
+
+.xmas-bulb {
+  width: 100%;
+  height: 100%;
+  animation-name: xmas-bulb-blink;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.xmas-bulb--red {
+  --bulb-glow: rgba(255, 76, 86, 0.95);
+}
+
+.xmas-bulb--gold {
+  --bulb-glow: rgba(255, 224, 122, 0.96);
+}
+
+.xmas-bulb--blue {
+  --bulb-glow: rgba(92, 186, 255, 0.95);
+}
+
+.xmas-bulb--green {
+  --bulb-glow: rgba(92, 238, 134, 0.95);
+}
+
+@keyframes xmas-bulb-blink {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 3px var(--bulb-glow));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 10px var(--bulb-glow));
+  }
+}
+
+.xmas-bulb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ==========================================================
+   Subtle Drifting Snowflakes Past the Tree
+   ========================================================== */
+.xmas-tree-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: rgba(255, 250, 240, 0.85);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+  animation: xmas-flake-drift 5.2s linear infinite;
+}
+
+.xmas-flake--1 { left: 16%; animation-duration: 4.6s; animation-delay: -0.4s; }
+.xmas-flake--2 { left: 38%; animation-duration: 5.8s; animation-delay: -2.1s; width: 3.5px; height: 3.5px; }
+.xmas-flake--3 { left: 68%; animation-duration: 4.9s; animation-delay: -3.2s; }
+.xmas-flake--4 { left: 86%; animation-duration: 6.1s; animation-delay: -1.1s; width: 3.5px; height: 3.5px; }
+.xmas-flake--5 { left: 26%; animation-duration: 5.4s; animation-delay: -4.0s; width: 4px; height: 4px; }
+.xmas-flake--6 { left: 78%; animation-duration: 4.8s; animation-delay: -2.7s; width: 4px; height: 4px; }
+
+@keyframes xmas-flake-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  15% {
+    opacity: 0.88;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, 260px, 0);
+  }
+}
+
+/* Pause cleanly via Page Visibility API */
+.xmas-tree-layer[data-paused='true'],
+.xmas-tree-layer[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+
+/* Respect prefers-reduced-motion: lights steady & warm, no blinking or motion */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-floor-glow,
+  .xmas-star-halo,
+  .xmas-star-wrap,
+  .xmas-star-sparkle,
+  .xmas-bulb-chase,
+  .xmas-bulb,
+  .xmas-flake {
+    animation: none !important;
+  }
+
+  .xmas-bulb,
+  .xmas-bulb-chase,
+  .xmas-floor-glow,
+  .xmas-star-halo {
+    opacity: 0.96;
+  }
+
+  .xmas-bulb {
+    filter: drop-shadow(0 0 6px var(--bulb-glow));
+  }
+
+  .xmas-star-wrap {
+    filter: drop-shadow(0 0 12px rgba(240, 217, 160, 0.85));
+  }
+
+  .xmas-star-sparkle,
+  .xmas-tree-snow {
+    display: none;
+  }
+}

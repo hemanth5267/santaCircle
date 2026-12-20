@@ -16,8 +16,11 @@ type PlayersViewProps = {
   meId?: string;
   isHost: boolean;
   drawn: boolean;
+  ended?: boolean;
+  dataDeleted?: boolean;
   excludedEmails: string[];
   busy: boolean;
+  pendingEmails: string[];
   onToggleBan: (email: string) => void;
   onRequestRemove: (player: PlayerItem) => void;
 };
@@ -36,8 +39,11 @@ export function PlayersView({
   meId,
   isHost,
   drawn,
+  ended = false,
+  dataDeleted = false,
   excludedEmails,
   busy,
+  pendingEmails,
   onToggleBan,
   onRequestRemove,
 }: PlayersViewProps) {
@@ -65,7 +71,9 @@ export function PlayersView({
               <UsersIcon size={22} />
             </span>
             <p className="empty-state-text">
-              No players have joined yet. Share the six-character code from the Game tab.
+              {ended && dataDeleted
+                ? 'Player records have been removed with the ended game data.'
+                : 'No players have joined yet. Share the six-character code from the Game tab.'}
             </p>
           </div>
         </article>
@@ -74,7 +82,7 @@ export function PlayersView({
           {participants.map((p) => {
             const playerIsHost = Boolean(hostOwner && p.owner === hostOwner);
             const playerIsMe = p.owner === sub;
-            const canRemove = isHost && !drawn && !playerIsMe;
+            const canRemove = isHost && !drawn && !ended && !playerIsMe;
 
             return (
               <li key={p.id} className="card player-card">
@@ -115,7 +123,15 @@ export function PlayersView({
         </ul>
       )}
 
-      {meId && !drawn && (
+      {ended && !dataDeleted && (
+        <article className="card">
+          <p className="helper-note">
+            This game has ended — players and exclusions are locked.
+          </p>
+        </article>
+      )}
+
+      {meId && !drawn && !ended && (
         <article className="card" aria-labelledby="exclusions-title">
           <div className="card-header-with-icon">
             <span className="card-icon-badge" aria-hidden="true">
@@ -139,22 +155,26 @@ export function PlayersView({
             <div className="exclusion-grid" role="group" aria-labelledby="exclusions-title">
               {otherPlayers.map((p) => {
                 const checked = excludedEmails.includes(p.email);
+                const pending = pendingEmails.includes(p.email);
                 const checkboxId = `ban-${p.id}`;
                 return (
                   <label
                     key={p.id}
                     htmlFor={checkboxId}
-                    className={`exclusion-tile ${checked ? 'is-checked' : ''}`}
+                    className={`exclusion-tile ${checked ? 'is-checked' : ''} ${pending ? 'is-pending' : ''}`}
                   >
                     <input
                       id={checkboxId}
                       type="checkbox"
                       className="exclusion-checkbox"
                       checked={checked}
+                      disabled={pending}
+                      aria-busy={pending}
                       onChange={() => onToggleBan(p.email)}
                     />
                     <span className="exclusion-name">{p.name}</span>
                     {p.city && <span className="exclusion-city">{p.city}</span>}
+                    {pending && <span className="exclusion-pending" aria-hidden="true" />}
                   </label>
                 );
               })}

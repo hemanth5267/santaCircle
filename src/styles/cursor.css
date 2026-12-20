@@ -1,0 +1,225 @@
+/* ============================================
+   Custom Christmas Star Mouse Cursor
+   Fine-pointer desktop only (@media (hover: hover) and (pointer: fine))
+   ============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    /* Default 32x32 / 64x64 Gold Star (center hotspot 16,16) */
+    --cursor-star-default-1x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='28' y2='28' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='55%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.6' flood-color='%23F0D9A0' flood-opacity='0.72'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23g)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M10.2 11l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF' fill-opacity='0.95'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto;
+    --cursor-star-default-hidpi: image-set(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='28' y2='28' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='55%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.6' flood-color='%23F0D9A0' flood-opacity='0.72'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23g)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M10.2 11l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF' fill-opacity='0.95'/%3E%3C/g%3E%3C/svg%3E") 1x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='28' y2='28' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='55%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.6' flood-color='%23F0D9A0' flood-opacity='0.72'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23g)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M10.2 11l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF' fill-opacity='0.95'/%3E%3C/g%3E%3C/svg%3E") 2x
+    ) 16 16, auto;
+
+    /* Interactive Hover 40x40 / 80x80 Cranberry-and-Gold Star (hotspot 20,20) */
+    --cursor-star-hover-1x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='hg' x1='6' y1='6' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='48%25' stop-color='%23E34A59'/%3E%3Cstop offset='100%25' stop-color='%23B3202F'/%3E%3C/linearGradient%3E%3Cfilter id='hs' x='-24%25' y='-24%25' width='148%25' height='148%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='2.4' flood-color='%23F0D9A0' flood-opacity='0.95'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23hs)'%3E%3Cpath d='M20 5.6l3.8 8.7 9.4.8-7.2 6.2 2.2 9.3L20 25.6l-8.2 5 2.2-9.3-7.2-6.2 9.4-.8Z' fill='url(%23hg)' stroke='%23F0D9A0' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M12.6 13.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E") 20 20, pointer;
+    --cursor-star-hover-hidpi: image-set(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='hg' x1='6' y1='6' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='48%25' stop-color='%23E34A59'/%3E%3Cstop offset='100%25' stop-color='%23B3202F'/%3E%3C/linearGradient%3E%3Cfilter id='hs' x='-24%25' y='-24%25' width='148%25' height='148%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='2.4' flood-color='%23F0D9A0' flood-opacity='0.95'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23hs)'%3E%3Cpath d='M20 5.6l3.8 8.7 9.4.8-7.2 6.2 2.2 9.3L20 25.6l-8.2 5 2.2-9.3-7.2-6.2 9.4-.8Z' fill='url(%23hg)' stroke='%23F0D9A0' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M12.6 13.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E") 1x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='hg' x1='6' y1='6' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='48%25' stop-color='%23E34A59'/%3E%3Cstop offset='100%25' stop-color='%23B3202F'/%3E%3C/linearGradient%3E%3Cfilter id='hs' x='-24%25' y='-24%25' width='148%25' height='148%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='2.4' flood-color='%23F0D9A0' flood-opacity='0.95'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23hs)'%3E%3Cpath d='M20 5.6l3.8 8.7 9.4.8-7.2 6.2 2.2 9.3L20 25.6l-8.2 5 2.2-9.3-7.2-6.2 9.4-.8Z' fill='url(%23hg)' stroke='%23F0D9A0' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M12.6 13.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E") 2x
+    ) 20 20, pointer;
+
+    /* Pressed 26x26 / 52x52 Shrunken Star (hotspot 13,13) */
+    --cursor-star-pressed-1x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='4' y1='4' x2='22' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='60%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3.6l2.4 5.7 6.2.5-4.7 4 1.4 6.1L13 16.7l-5.3 3.2 1.4-6.1-4.7-4 6.2-.5Z' fill='url(%23pg)' stroke='%23B88A3E' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M8.4 9l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 13 13, auto;
+    --cursor-star-pressed-hidpi: image-set(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='4' y1='4' x2='22' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='60%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3.6l2.4 5.7 6.2.5-4.7 4 1.4 6.1L13 16.7l-5.3 3.2 1.4-6.1-4.7-4 6.2-.5Z' fill='url(%23pg)' stroke='%23B88A3E' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M8.4 9l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 1x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 26 26'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='4' y1='4' x2='22' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='60%25' stop-color='%23D9B26B'/%3E%3Cstop offset='100%25' stop-color='%23B88A3E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3.6l2.4 5.7 6.2.5-4.7 4 1.4 6.1L13 16.7l-5.3 3.2 1.4-6.1-4.7-4 6.2-.5Z' fill='url(%23pg)' stroke='%23B88A3E' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M8.4 9l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 2x
+    ) 13 13, auto;
+
+    /* Disabled 32x32 / 64x64 Faded Star + subtle not-allowed corner hint (hotspot 16,16) */
+    --cursor-star-disabled-1x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='%23D9B26B' fill-opacity='0.44' stroke='%23B88A3E' stroke-opacity='0.65' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='24.5' r='4.5' fill='%2316181D' stroke='%23C81E2F' stroke-width='1.4'/%3E%3Cpath d='M22 27l5-5' stroke='%23C81E2F' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, not-allowed;
+    --cursor-star-disabled-hidpi: image-set(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='%23D9B26B' fill-opacity='0.44' stroke='%23B88A3E' stroke-opacity='0.65' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='24.5' r='4.5' fill='%2316181D' stroke='%23C81E2F' stroke-width='1.4'/%3E%3Cpath d='M22 27l5-5' stroke='%23C81E2F' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 1x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cpath d='M16 4.5l3 7 7.6.6-5.8 5 1.8 7.5L16 20.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='%23D9B26B' fill-opacity='0.44' stroke='%23B88A3E' stroke-opacity='0.65' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='24.5' r='4.5' fill='%2316181D' stroke='%23C81E2F' stroke-width='1.4'/%3E%3Cpath d='M22 27l5-5' stroke='%23C81E2F' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 2x
+    ) 16 16, not-allowed;
+
+    /* Busy/Loading 36x36 / 72x72 Bright Halo Star (hotspot 18,18) */
+    --cursor-star-busy-1x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='6' y1='6' x2='30' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FFF8EC'/%3E%3Cstop offset='50%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='100%25' stop-color='%23D9B26B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='18' cy='18' r='14' fill='none' stroke='%23F0D9A0' stroke-opacity='0.7' stroke-width='1.4' stroke-dasharray='4 4'/%3E%3Cpath d='M18 6.5l3 7 7.6.6-5.8 5 1.8 7.5L18 22.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23bg)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M12.2 13l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 18 18, progress;
+    --cursor-star-busy-hidpi: image-set(
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='6' y1='6' x2='30' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FFF8EC'/%3E%3Cstop offset='50%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='100%25' stop-color='%23D9B26B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='18' cy='18' r='14' fill='none' stroke='%23F0D9A0' stroke-opacity='0.7' stroke-width='1.4' stroke-dasharray='4 4'/%3E%3Cpath d='M18 6.5l3 7 7.6.6-5.8 5 1.8 7.5L18 22.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23bg)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M12.2 13l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 1x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='6' y1='6' x2='30' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FFF8EC'/%3E%3Cstop offset='50%25' stop-color='%23F0D9A0'/%3E%3Cstop offset='100%25' stop-color='%23D9B26B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='18' cy='18' r='14' fill='none' stroke='%23F0D9A0' stroke-opacity='0.7' stroke-width='1.4' stroke-dasharray='4 4'/%3E%3Cpath d='M18 6.5l3 7 7.6.6-5.8 5 1.8 7.5L18 22.6l-6.6 4 1.8-7.5-5.8-5 7.6-.6Z' fill='url(%23bg)' stroke='%23B88A3E' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M12.2 13l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z' fill='%23FFFFFF'/%3E%3C/svg%3E") 2x
+    ) 18 18, progress;
+  }
+
+  /* Default Star Cursor across whole app */
+  html,
+  body {
+    cursor: var(--cursor-star-default-1x);
+    cursor: var(--cursor-star-default-hidpi);
+  }
+
+  /* Interactive Controls: Cranberry-and-Gold 40px Star */
+  html a,
+  html button,
+  html summary,
+  html select,
+  html [role='button'],
+  html input[type='checkbox'],
+  html input[type='radio'],
+  html label:has(> input[type='checkbox']),
+  html label:has(> input[type='radio']),
+  html .btn,
+  html .btn-icon,
+  html .tab-btn,
+  html .mobile-tab,
+  html .player-exclude-btn,
+  html .toast-dismiss,
+  html .confirm-link,
+  html .wish-link,
+  html .amplify-button,
+  html .amplify-tabs__item {
+    cursor: var(--cursor-star-hover-1x);
+    cursor: var(--cursor-star-hover-hidpi);
+  }
+
+  /* Preserve standard I-beam on text inputs */
+  html input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='reset']):not([type='range']),
+  html textarea,
+  html [contenteditable='true'],
+  html .amplify-input {
+    cursor: text;
+  }
+
+  /* Disabled Elements: Faded Star + not-allowed hint */
+  html :disabled,
+  html button:disabled,
+  html select:disabled,
+  html input:disabled,
+  html [aria-disabled='true'],
+  html .btn:disabled,
+  html .btn-icon:disabled,
+  html .tab-btn:disabled {
+    cursor: var(--cursor-star-disabled-1x);
+    cursor: var(--cursor-star-disabled-hidpi);
+  }
+
+  /* Pressed (mousedown / :active): Shrink Star */
+  html[data-cursor-pressed='true'],
+  html[data-cursor-pressed='true'] body,
+  html[data-cursor-pressed='true'] :where(a, button, summary, select, [role='button'], .btn, .btn-icon, .tab-btn, .mobile-tab, .player-exclude-btn, .toast-dismiss, .confirm-link, .wish-link, .amplify-button, .amplify-tabs__item):not(:disabled):not([aria-disabled='true']),
+  html :where(a, button, summary, select, [role='button'], .btn, .btn-icon, .tab-btn, .mobile-tab, .player-exclude-btn, .toast-dismiss, .confirm-link, .wish-link, .amplify-button, .amplify-tabs__item):active:not(:disabled):not([aria-disabled='true']) {
+    cursor: var(--cursor-star-pressed-1x);
+    cursor: var(--cursor-star-pressed-hidpi);
+  }
+
+  /* Loading / Busy State */
+  html[data-cursor-busy='true'],
+  html[data-cursor-busy='true'] body,
+  html[data-cursor-busy='true'] button,
+  html[data-cursor-busy='true'] .btn,
+  html [aria-busy='true'] {
+    cursor: var(--cursor-star-busy-1x);
+    cursor: var(--cursor-star-busy-hidpi);
+  }
+
+  /* ============================================
+     Lightweight Sparkle Trail & Twinkle Overlay
+     ============================================ */
+  .star-cursor-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star-cursor-twinkle {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
+    will-change: transform, opacity;
+    transition: opacity 150ms ease-out;
+  }
+
+  .star-cursor-twinkle::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #FFF8EC 0%, rgba(240, 217, 160, 0.72) 45%, transparent 72%);
+    border-radius: 50%;
+    animation: star-twinkle-pulse 1.5s ease-in-out infinite;
+  }
+
+  .star-cursor-twinkle.is-hover::before {
+    background: radial-gradient(circle, #FFF8EC 0%, rgba(255, 90, 107, 0.85) 45%, transparent 74%);
+    transform: scale(1.35);
+  }
+
+  .star-cursor-twinkle.is-busy::before {
+    background: radial-gradient(circle, #FFFFFF 0%, rgba(240, 217, 160, 0.95) 55%, transparent 76%);
+    animation: star-busy-spin 0.8s linear infinite;
+  }
+
+  .star-sparkle-dot {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    margin-top: -5px;
+    pointer-events: none;
+    animation: star-sparkle-fade 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .star-sparkle-dot--gold {
+    color: #F0D9A0;
+  }
+
+  .star-sparkle-dot--cranberry {
+    color: #FF6B7A;
+  }
+
+  .star-sparkle-dot--cream {
+    color: #FFF8EC;
+  }
+}
+
+/* Reduced Motion: keep the custom star cursors, turn off twinkle & sparkle trail */
+@media (prefers-reduced-motion: reduce) {
+  .star-cursor-layer {
+    display: none !important;
+  }
+}
+
+@keyframes star-twinkle-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes star-busy-spin {
+  0% {
+    opacity: 0.7;
+    transform: scale(1.1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.45) rotate(180deg);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1.1) rotate(360deg);
+  }
+}
+
+@keyframes star-sparkle-fade {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sx, 0px) + var(--dx, 0px)), calc(var(--sy, 0px) + 14px), 0) scale(0.2) rotate(95deg);
+  }
+}

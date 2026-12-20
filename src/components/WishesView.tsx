@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertIcon,
   CheckIcon,
+  CloseIcon,
   EditIcon,
   ExternalLinkIcon,
   HeartWishIcon,
@@ -10,7 +11,15 @@ import {
   TrashIcon,
 } from './Icons';
 import { OrnamentDivider } from './OrnamentDivider';
+import { useSantaPeek } from './santa/useSantaPeek';
 import { safeExternalUrl } from '../utils/url';
+
+const SantaPeek = lazy(() => import('./santa/SantaPeek'));
+
+function countWords(value: string): number {
+  const trimmed = value.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
 
 export type WishItem = {
   id: string;
@@ -31,6 +40,12 @@ type WishesViewProps = {
   currency: string;
   wishes: WishItem[];
   busy: boolean;
+  ended?: boolean;
+  dataDeleted?: boolean;
+  showJoinWelcome?: boolean;
+  focusInputOnArrive?: boolean;
+  onDismissJoinWelcome?: () => void;
+  onConsumedArriveFocus?: () => void;
   wishTitle: string;
   setWishTitle: (value: string) => void;
   wishLink: string;
@@ -48,6 +63,12 @@ export function WishesView({
   currency,
   wishes,
   busy,
+  ended = false,
+  dataDeleted = false,
+  showJoinWelcome = false,
+  focusInputOnArrive = false,
+  onDismissJoinWelcome,
+  onConsumedArriveFocus,
   wishTitle,
   setWishTitle,
   wishLink,
@@ -70,6 +91,41 @@ export function WishesView({
   const [editPrice, setEditPrice] = useState('');
   const [editError, setEditError] = useState('');
 
+  const santaRigRef = useRef<HTMLDivElement | null>(null);
+  const santaPeek = useSantaPeek(santaRigRef);
+  const wishTitleInputRef = useRef<HTMLInputElement | null>(null);
+  const pendingAddSaveRef = useRef(false);
+  const prevBusyRef = useRef(busy);
+
+  useEffect(() => {
+    if (!focusInputOnArrive || ended) return;
+    const rafId = window.requestAnimationFrame(() => {
+      const el = wishTitleInputRef.current;
+      if (!el) return;
+      const reduced =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+      onConsumedArriveFocus?.();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [focusInputOnArrive, ended, onConsumedArriveFocus]);
+
+  useEffect(() => {
+    const wasBusy = prevBusyRef.current;
+    prevBusyRef.current = busy;
+
+    if (wasBusy && !busy && pendingAddSaveRef.current) {
+      pendingAddSaveRef.current = false;
+      santaPeek.setSaving(false);
+      if (!wishTitle.trim()) {
+        santaPeek.notifyCelebrate();
+      }
+    }
+  }, [busy, wishTitle, santaPeek]);
+
   const parsedAddPrice = wishPrice.trim() === '' ? undefined : Number(wishPrice);
   const addTitleError =
     (addSubmitted || addTouched.title) && !wishTitle.trim() ? 'Tell your Santa what you are wishing for.' : '';
@@ -87,6 +143,8 @@ export function WishesView({
     if (parsedAddPrice !== undefined && (!Number.isFinite(parsedAddPrice) || parsedAddPrice < 0)) return;
     setAddSubmitted(false);
     setAddTouched({});
+    pendingAddSaveRef.current = true;
+    santaPeek.setSaving(true);
     onAddWish();
   }
 
@@ -115,15 +173,18 @@ export function WishesView({
       setEditError('Price must be a positive number, or left empty.');
       return;
     }
+    santaPeek.setSaving(true);
     const ok = await onUpdateWish(id, {
       title: editTitle.trim(),
       link: editLink.trim() || undefined,
       note: editNote.trim() || undefined,
       price,
     });
+    santaPeek.setSaving(false);
     if (ok) {
       setEditingId(null);
       setEditError('');
+      santaPeek.notifyCelebrate();
     }
   }
 
@@ -139,6 +200,30 @@ export function WishesView({
           Only the person who draws your name will ever see this list.
         </p>
       </div>
+
+      {!ended && showJoinWelcome && wishes.length === 0 && (
+        <div className="join-welcome-banner" role="status">
+          <div className="join-welcome-content">
+            <span className="join-welcome-icon" aria-hidden="true">
+              <SparkleIcon size={17} />
+            </span>
+            <p className="join-welcome-text">
+              You&apos;re in! Add a few things you&apos;d love to get, so your Santa knows what to buy.
+            </p>
+          </div>
+          {onDismissJoinWelcome && (
+            <button
+              type="button"
+              className="join-welcome-close"
+              onClick={onDismissJoinWelcome}
+              aria-label="Dismiss welcome message"
+              title="Dismiss"
+            >
+              <CloseIcon size={16} />
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="card-grid card-grid--wishes stagger-grid">
         {/* Saved Wishes Card */}
@@ -164,7 +249,13 @@ export function WishesView({
               <span className="empty-state-icon" aria-hidden="true">
                 <SparkleIcon size={22} />
               </span>
-              <p className="empty-state-text">Add a few ideas so your Santa gets it right</p>
+              <p className="empty-state-text">
+                {dataDeleted
+                  ? 'Wishlist data has been deleted.'
+                  : ended
+                    ? 'No wishes were saved before this game ended.'
+                    : 'Add a few ideas so your Santa gets it right'}
+              </p>
             </div>
           ) : (
             <ul className="wish-list" role="list">
@@ -184,7 +275,13 @@ export function WishesView({
                             id={`edit-title-${w.id}`}
                             className="field-input"
                             value={editTitle}
-                            onChange={(e) => setEditTitle(e.target.value)}
+                            onFocus={() => santaPeek.notifyFocus()}
+                            onChange={(e) => {
+                              const next = e.target.value;
+                              setEditTitle(next);
+                              santaPeek.notifyTyping(next.length, countWords(next));
+                            }}
+                            onBlur={() => santaPeek.notifyBlur()}
                             required
                           />
                         </div>
@@ -197,7 +294,13 @@ export function WishesView({
                               id={`edit-note-${w.id}`}
                               className="field-input"
                               value={editNote}
-                              onChange={(e) => setEditNote(e.target.value)}
+                              onFocus={() => santaPeek.notifyFocus()}
+                              onChange={(e) => {
+                                const next = e.target.value;
+                                setEditNote(next);
+                                santaPeek.notifyTyping(next.length, countWords(next));
+                              }}
+                              onBlur={() => santaPeek.notifyBlur()}
                               placeholder="Size, color, or preference"
                             />
                           </div>
@@ -209,7 +312,13 @@ export function WishesView({
                               id={`edit-price-${w.id}`}
                               className="field-input"
                               value={editPrice}
-                              onChange={(e) => setEditPrice(e.target.value)}
+                              onFocus={() => santaPeek.notifyFocus()}
+                              onChange={(e) => {
+                                const next = e.target.value;
+                                setEditPrice(next);
+                                santaPeek.notifyTyping(next.length, countWords(next));
+                              }}
+                              onBlur={() => santaPeek.notifyBlur()}
                               inputMode="decimal"
                               placeholder="25"
                             />
@@ -223,7 +332,13 @@ export function WishesView({
                             id={`edit-link-${w.id}`}
                             className="field-input"
                             value={editLink}
-                            onChange={(e) => setEditLink(e.target.value)}
+                            onFocus={() => santaPeek.notifyFocus()}
+                            onChange={(e) => {
+                              const next = e.target.value;
+                              setEditLink(next);
+                              santaPeek.notifyTyping(next.length, countWords(next));
+                            }}
+                            onBlur={() => santaPeek.notifyBlur()}
                             placeholder="https://…"
                           />
                         </div>
@@ -267,28 +382,30 @@ export function WishesView({
                             </a>
                           )}
                         </div>
-                        <div className="wish-actions">
-                          <button
-                            type="button"
-                            className="btn-icon"
-                            onClick={() => startEdit(w)}
-                            disabled={busy}
-                            aria-label={`Edit ${w.title}`}
-                            title="Edit wish"
-                          >
-                            <EditIcon size={16} />
-                          </button>
-                          <button
-                            type="button"
-                            className="btn-icon btn-icon--danger"
-                            onClick={() => onRemoveWish(w.id)}
-                            disabled={busy}
-                            aria-label={`Delete ${w.title}`}
-                            title="Delete wish"
-                          >
-                            <TrashIcon size={16} />
-                          </button>
-                        </div>
+                        {!ended && (
+                          <div className="wish-actions">
+                            <button
+                              type="button"
+                              className="btn-icon"
+                              onClick={() => startEdit(w)}
+                              disabled={busy}
+                              aria-label={`Edit ${w.title}`}
+                              title="Edit wish"
+                            >
+                              <EditIcon size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-icon btn-icon--danger"
+                              onClick={() => onRemoveWish(w.id)}
+                              disabled={busy}
+                              aria-label={`Delete ${w.title}`}
+                              title="Delete wish"
+                            >
+                              <TrashIcon size={16} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </li>
@@ -298,7 +415,19 @@ export function WishesView({
           )}
         </article>
 
-        {/* Inline Add Wish Form Card */}
+        {ended ? (
+          <article className="card card--locked" aria-labelledby="locked-wishes-heading">
+            <h2 id="locked-wishes-heading" className="card-title">
+              Wishlists are locked
+            </h2>
+            <p className="card-description">
+              {dataDeleted
+                ? 'This game has ended and private wishlist data has been deleted.'
+                : 'This game has ended — wishlists can no longer be edited.'}
+            </p>
+          </article>
+        ) : (
+        /* Inline Add Wish Form Card */
         <article className="card card--gold-accent" aria-labelledby="add-wish-heading">
           <div className="card-header-with-icon">
             <span className="card-icon-badge" aria-hidden="true">
@@ -320,12 +449,21 @@ export function WishesView({
                 What do you wish for?
               </label>
               <input
+                ref={wishTitleInputRef}
                 id="wish-title"
                 name="wishTitle"
                 className="field-input"
                 value={wishTitle}
-                onChange={(e) => setWishTitle(e.target.value)}
-                onBlur={() => setAddTouched((t) => ({ ...t, title: true }))}
+                onFocus={() => santaPeek.notifyFocus()}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setWishTitle(next);
+                  santaPeek.notifyTyping(next.length, countWords(next));
+                }}
+                onBlur={() => {
+                  setAddTouched((t) => ({ ...t, title: true }));
+                  santaPeek.notifyBlur();
+                }}
                 placeholder="Merino wool socks or pour-over kettle"
                 required
                 aria-invalid={addTitleError ? 'true' : 'false'}
@@ -350,7 +488,13 @@ export function WishesView({
                   name="wishNote"
                   className="field-input"
                   value={wishNote}
-                  onChange={(e) => setWishNote(e.target.value)}
+                  onFocus={() => santaPeek.notifyFocus()}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setWishNote(next);
+                    santaPeek.notifyTyping(next.length, countWords(next));
+                  }}
+                  onBlur={() => santaPeek.notifyBlur()}
                   placeholder="Size M, warm olive"
                 />
               </div>
@@ -365,8 +509,16 @@ export function WishesView({
                   name="wishPrice"
                   className="field-input"
                   value={wishPrice}
-                  onChange={(e) => setWishPrice(e.target.value)}
-                  onBlur={() => setAddTouched((t) => ({ ...t, price: true }))}
+                  onFocus={() => santaPeek.notifyFocus()}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setWishPrice(next);
+                    santaPeek.notifyTyping(next.length, countWords(next));
+                  }}
+                  onBlur={() => {
+                    setAddTouched((t) => ({ ...t, price: true }));
+                    santaPeek.notifyBlur();
+                  }}
                   inputMode="decimal"
                   placeholder="25"
                   aria-invalid={addPriceError ? 'true' : 'false'}
@@ -392,7 +544,13 @@ export function WishesView({
                 type="url"
                 className="field-input"
                 value={wishLink}
-                onChange={(e) => setWishLink(e.target.value)}
+                onFocus={() => santaPeek.notifyFocus()}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setWishLink(next);
+                  santaPeek.notifyTyping(next.length, countWords(next));
+                }}
+                onBlur={() => santaPeek.notifyBlur()}
                 placeholder="https://…"
                 autoCorrect="off"
                 autoCapitalize="none"
@@ -406,7 +564,14 @@ export function WishesView({
             </button>
           </form>
         </article>
+        )}
       </div>
+
+      {!ended && (
+        <Suspense fallback={null}>
+          <SantaPeek peek={santaPeek} rigRef={santaRigRef} />
+        </Suspense>
+      )}
     </section>
   );
 }

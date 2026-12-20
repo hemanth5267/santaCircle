@@ -7,9 +7,11 @@ import './index.css';
 import './styles/components.css';
 import './styles/auth.css';
 import App from './App.tsx';
+import './styles/cursor.css';
 import { Atmosphere } from './components/Atmosphere.tsx';
 import { GiftIcon, HeartWishIcon, LockIcon, SantaSleighIcon, ShieldCheckIcon } from './components/Icons.tsx';
 import { OrnamentDivider } from './components/OrnamentDivider.tsx';
+import { StarCursorTrail } from './components/StarCursorTrail.tsx';
 import outputs from '../amplify_outputs.json';
 
 Amplify.configure(outputs);
@@ -137,6 +139,7 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider theme={blackRedSnowTheme}>
       <Authenticator.Provider>
         <AuthGate />
+        <StarCursorTrail />
       </Authenticator.Provider>
     </ThemeProvider>
   </StrictMode>,

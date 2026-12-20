@@ -1,0 +1,270 @@
+/* ==========================================================
+   Start-Page Full-Viewport Diagonal Santa Flyover Overlay (Single Pass)
+   - Position: fixed; inset: 0; pointer-events: none; zero layout space
+   - Single-pass keyframe (0.8s delay + 6.8s pass): lower-left -> upper-right
+   - One falling gift per load, zero infinite loops, unmounts on completion
+   ========================================================== */
+
+.flyover-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  --fly-off-left: -42vw;
+  --fly-off-right: 108vw;
+}
+
+@media (max-width: 767px) {
+  .flyover-layer {
+    --fly-off-left: -66vw;
+    --fly-off-right: 112vw;
+  }
+}
+
+.flyover-layer[data-paused='true'],
+.flyover-layer[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyover-layer {
+    display: none !important;
+  }
+}
+
+/* ~28-32% viewport width on desktop, ~55% on mobile */
+.flyover-flight-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(290px, 30vw, 440px);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: flyover-diagonal-pass 6.8s linear 0.8s 1 normal forwards;
+}
+
+@media (max-width: 767px) {
+  .flyover-flight-container {
+    width: 55vw;
+  }
+}
+
+.flyover-team {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 18px rgba(240, 217, 160, 0.18));
+}
+
+/* Sparkle trail extending behind sleigh */
+.flyover-trail {
+  position: absolute;
+  left: -18%;
+  top: 16%;
+  width: 24%;
+  height: 70%;
+  pointer-events: none;
+}
+
+.flyover-spark {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 50%);
+  width: var(--ssize, 5px);
+  height: var(--ssize, 5px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  animation: flyover-sparkle 1.36s ease-in-out var(--sdelay, 0.8s) 5 normal forwards;
+}
+
+.flyover-spark--gold {
+  background: #f5dfab;
+  box-shadow: 0 0 10px rgba(240, 217, 160, 0.92);
+}
+
+.flyover-sleigh-wrap {
+  position: relative;
+  width: 44%;
+  z-index: 2;
+  flex-shrink: 0;
+  animation: flyover-sleigh-bob 0.85s ease-in-out 0.8s 8 normal forwards;
+}
+
+.flyover-sleigh-img,
+.flyover-reindeer-img,
+.flyover-gift-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.flyover-reins {
+  position: relative;
+  width: 12%;
+  height: auto;
+  margin-left: -8%;
+  margin-right: -6%;
+  margin-bottom: 11%;
+  z-index: 1;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.flyover-reindeer-wrap {
+  position: relative;
+  width: 58%;
+  z-index: 3;
+  flex-shrink: 0;
+  animation: flyover-reindeer-gallop 0.425s ease-in-out 0.8s 16 normal forwards;
+}
+
+/* Single pass: lower-left off-screen -> diagonal rise across cards -> upper-right off-screen.
+   Exits off-screen around 88% so the single gift completes its bounce/fade by 100%. */
+@keyframes flyover-diagonal-pass {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--fly-off-left), 88vh, 0) rotate(-17deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  9% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(34vw, 51vh, 0) rotate(-17deg);
+    animation-timing-function: cubic-bezier(0.32, 0.08, 0.24, 1);
+  }
+  80% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fly-off-right), 14vh, 0) rotate(-17deg);
+  }
+}
+
+@keyframes flyover-sleigh-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes flyover-reindeer-gallop {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(-2.8deg);
+  }
+}
+
+@keyframes flyover-sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-4px, -2px, 0) scale(1.25);
+  }
+}
+
+/* ==========================================================
+   Single Falling Gift (side margin, one bounce, fade out)
+   ========================================================== */
+.flyover-gift {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+.flyover-gift--left {
+  left: clamp(8px, calc((100vw - 1120px) / 2 - 54px), 76px);
+  animation: flyover-gift-drop-left 6.8s linear 0.8s 1 normal forwards;
+}
+
+@keyframes flyover-gift-drop-left {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate3d(0, 44vh, 0) scale(0.45) rotate(-20deg);
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(0, 50vh, 0) scale(0.95) rotate(-10deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, calc(100dvh - 58px), 0) scale(1.06, 0.92) rotate(10deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, calc(100dvh - 82px), 0) scale(0.98, 1.03) rotate(-5deg);
+  }
+  86% {
+    opacity: 1;
+    transform: translate3d(0, calc(100dvh - 58px), 0) scale(1) rotate(0deg);
+  }
+  91% {
+    opacity: 1;
+    transform: translate3d(0, calc(100dvh - 58px), 0) scale(1) rotate(0deg);
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, calc(100dvh - 52px), 0) scale(0.9) rotate(0deg);
+  }
+}
+
+/* Narrow viewports without wide side margins: fade out in upper gap before reaching cards */
+@media (max-width: 1180px) {
+  .flyover-gift {
+    width: 30px;
+  }
+
+  .flyover-gift--left {
+    left: 10px;
+    animation-name: flyover-gift-narrow-left;
+  }
+}
+
+@keyframes flyover-gift-narrow-left {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(0, 12vh, 0) scale(0.55) rotate(-16deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(0, 15vh, 0) scale(0.95) rotate(-6deg);
+  }
+  58% {
+    opacity: 0.75;
+    transform: translate3d(0, 21vh, 0) scale(0.95) rotate(10deg);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 23vh, 0) scale(0.8) rotate(14deg);
+  }
+}

@@ -1,6 +1,246 @@
 /* ============================================
    Page-Specific Layouts & Delight Details
    ============================================ */
+/* Start Page One-Screen Centered Layout & Short-Viewport Compaction */
+.site--home .page-section--home {
+  width: 100%;
+  margin-block: auto;
+  gap: clamp(10px, 1.8vh, 20px);
+}
+
+.site--home .page-heading-block {
+  gap: clamp(4px, 0.7vh, 8px);
+  padding-top: 0;
+}
+
+.site--home .page-eyebrow {
+  font-size: clamp(0.7rem, 1vw, 0.78rem);
+}
+
+.site--home .page-title {
+  font-size: clamp(1.42rem, 2.7vw, 2.3rem);
+  line-height: 1.12;
+}
+
+.site--home .ornament-divider {
+  margin: 0 auto;
+}
+
+.site--home .page-subtitle {
+  font-size: clamp(0.86rem, 1.25vw, 0.96rem);
+  line-height: 1.38;
+}
+
+.site--home .card-grid {
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.site--home .card {
+  padding: clamp(14px, 2.2vh, 24px) clamp(16px, 2.2vw, 26px);
+  gap: clamp(10px, 1.4vh, 14px);
+}
+
+.site--home .card-header-with-icon {
+  gap: 10px;
+}
+
+.site--home .card-icon-badge {
+  width: clamp(34px, 4vh, 42px);
+  height: clamp(34px, 4vh, 42px);
+  border-radius: 12px;
+}
+
+.site--home .card-title {
+  font-size: clamp(1.18rem, 1.8vw, 1.38rem);
+  line-height: 1.2;
+}
+
+.site--home .card-description {
+  font-size: clamp(0.82rem, 1.1vw, 0.9rem);
+  line-height: 1.32;
+}
+
+.site--home .form-stack {
+  gap: clamp(8px, 1.3vh, 14px);
+}
+
+.site--home .form-row {
+  gap: clamp(8px, 1.2vw, 14px);
+}
+
+.site--home .field {
+  gap: 4px;
+}
+
+.site--home .field-label {
+  font-size: 0.82rem;
+}
+
+.site--home .field-input,
+.site--home .field-select {
+  min-height: clamp(38px, 5.4vh, 44px);
+  padding: 7px 12px;
+}
+
+.site--home .field-hint,
+.site--home .field-error {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.site--home .btn {
+  min-height: clamp(40px, 5.6vh, 44px);
+  padding: 8px 18px;
+}
+
+.site--home .howto-strip {
+  padding: clamp(10px, 1.4vh, 16px) clamp(14px, 2vw, 22px);
+  gap: clamp(8px, 1vh, 12px);
+}
+
+@media (max-height: 840px) {
+  .site--home .howto-step-desc {
+    display: none;
+  }
+
+  .site--home .howto-strip {
+    padding: 8px 18px;
+    gap: 6px;
+  }
+
+  .site--home .howto-heading {
+    font-size: 0.98rem;
+  }
+
+  .site--home .howto-step-num {
+    width: 28px;
+    height: 28px;
+    font-size: 0.84rem;
+  }
+
+  .site--home .howto-step-title {
+    font-size: 0.92rem;
+  }
+
+  .site--home .howto-steps {
+    gap: var(--space-2);
+  }
+}
+
+@media (min-width: 781px) and (max-height: 840px) {
+  .site--home .howto-steps::before {
+    top: 14px;
+  }
+}
+
+@media (max-height: 760px) {
+  .site--home .site-header-inner {
+    padding: 8px var(--space-3);
+  }
+
+  .site--home .main-content {
+    padding: 8px clamp(12px, 2vw, 24px);
+  }
+
+  .site--home .page-section--home {
+    gap: 8px;
+  }
+
+  .site--home .page-heading-block {
+    gap: 3px;
+  }
+
+  .site--home .page-title {
+    font-size: clamp(1.36rem, 2.3vw, 1.95rem);
+  }
+
+  .site--home .page-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.3;
+  }
+
+  .site--home .card {
+    padding: 12px 20px;
+    gap: 6px;
+  }
+
+  .site--home .card-icon-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .site--home .card-description {
+    font-size: 0.81rem;
+    line-height: 1.25;
+  }
+
+  .site--home .form-stack {
+    gap: 6px;
+  }
+
+  .site--home .field {
+    gap: 2px;
+  }
+
+  .site--home .field-label {
+    font-size: 0.78rem;
+  }
+
+  .site--home .field-input,
+  .site--home .field-select {
+    min-height: 36px;
+    padding: 5px 11px;
+  }
+
+  .site--home .field-input--code {
+    font-size: 1.06rem;
+  }
+
+  .site--home .field-hint {
+    font-size: 0.73rem;
+  }
+
+  .site--home .btn {
+    min-height: 38px;
+    padding: 7px 16px;
+    font-size: 0.9rem;
+  }
+
+  .site--home .howto-strip {
+    padding: 6px 16px;
+    gap: 4px;
+  }
+
+  .site--home .howto-heading {
+    font-size: 0.94rem;
+  }
+
+  .site--home .howto-step-num {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+  }
+
+  .site--home .howto-step-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 675px) {
+  .site--home .howto-heading {
+    display: none;
+  }
+
+  .site--home .page-subtitle {
+    display: none;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 760px) {
+  .site--home .howto-steps::before {
+    top: 13px;
+  }
+}
 
 /* Home: How It Works 4-Step Strip */
 .howto-strip {
@@ -184,8 +424,28 @@
   animation: spin 0.9s linear infinite;
 }
 
+.confirm-dialog .btn.is-spinning {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.confirm-dialog .btn.is-spinning::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .is-spinning svg {
+    animation: none;
+  }
+  .confirm-dialog .btn.is-spinning::before {
     animation: none;
   }
 }
@@ -334,6 +594,32 @@
 .exclusion-tile.is-checked {
   background: var(--color-blush);
   border-color: rgba(179, 32, 47, 0.45);
+}
+
+.exclusion-tile.is-pending {
+  cursor: wait;
+}
+
+.exclusion-tile.is-pending .exclusion-checkbox {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.exclusion-pending {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 2px solid rgba(179, 32, 47, 0.22);
+  border-top-color: var(--color-cranberry);
+  border-radius: 50%;
+  animation: exclusion-spin 700ms linear infinite;
+}
+
+@keyframes exclusion-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .exclusion-checkbox {
@@ -620,6 +906,57 @@
 }
 
 /* Reveal Card & Confetti */
+.site--person {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site--person .page-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site--person .main-content,
+.site--person .page-section {
+  height: 100%;
+  min-height: 0;
+}
+
+.site--person .main-content {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.site--person .page-section {
+  overflow: visible;
+}
+
+.person-middle {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 8px 2px 8px;
+  scroll-padding-top: 8px;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent 100%);
+}
+
+.person-middle::-webkit-scrollbar {
+  width: 6px;
+}
+
+.person-middle::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(217, 178, 107, 0.55);
+}
+
 .person-reveal-wrap {
   position: relative;
   max-width: 720px;
@@ -682,6 +1019,73 @@
 
 .person-card {
   gap: var(--space-3);
+}
+
+.person-complete-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.completed-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  min-height: 44px;
+  padding: 12px 28px;
+  border: 1px solid #D9B26B;
+  border-radius: 14px;
+  background: #B3202F;
+  color: #FFF8EC;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(95, 28, 38, 0.18);
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.completed-action-icon {
+  flex: 0 0 16px;
+}
+
+.completed-action:hover:not(:disabled) {
+  background: #C42A3B;
+  box-shadow: 0 10px 22px rgba(95, 28, 38, 0.24);
+  transform: translateY(-1px);
+}
+
+.completed-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.completed-action:focus-visible {
+  outline: 3px solid #D9B26B;
+  outline-offset: 3px;
+}
+
+.completed-action:disabled {
+  background: #9A7E82;
+  color: rgba(255, 248, 236, 0.82);
+  border-color: #C9B58E;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+@media (max-width: 480px) {
+  .person-complete-row {
+    margin-top: 16px;
+  }
+
+  .completed-action {
+    max-width: 100%;
+  }
 }
 
 .rebalance-notice {
@@ -767,4 +1171,798 @@
 .person-wishlist-heading h3 {
   font-family: var(--font-display);
   font-size: 1.3rem;
+}
+
+.person-hero-meta .pill--neutral {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.person-wishlist-section .wish-list--scrollable {
+  max-height: 22dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+
+.person-wishlist-section .wish-list--scrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.person-wishlist-section .wish-list--scrollable::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(217, 178, 107, 0.6);
+}
+
+.site--person .page-heading-block .page-eyebrow {
+  display: none;
+}
+
+.site--person .page-heading-block {
+  gap: 8px;
+}
+
+.site--person .page-heading-block .page-title {
+  font-size: 36px;
+}
+
+.site--person .page-heading-block .ornament-divider {
+  width: 84px;
+}
+
+.person-card-header,
+.person-hero,
+.person-wishlist-section,
+.rebalance-notice {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .person-reveal-wrap {
+    max-width: 1000px;
+  }
+
+  .person-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: 22px;
+    row-gap: 14px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .rebalance-notice,
+  .person-card-header {
+    grid-column: 1 / -1;
+  }
+
+  .person-hero {
+    grid-column: 1;
+  }
+
+  .person-wishlist-section {
+    grid-column: 2;
+  }
+
+  .person-wishlist-section .wish-list--scrollable {
+    max-height: 30dvh;
+  }
+
+  .person-hero {
+    height: 100%;
+    justify-content: center;
+  }
+
+  .person-complete-row {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 899px) {
+  .person-reveal-wrap {
+    max-width: 720px;
+  }
+
+  .person-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .completed-action {
+    max-width: none;
+  }
+}
+
+@media (max-height: 800px) {
+  .site--person .main-content {
+    padding-top: 8px;
+  }
+
+  .site--person .page-heading-block {
+    gap: 4px;
+  }
+
+  .site--person .page-heading-block .page-title {
+    font-size: 36px;
+  }
+
+  .person-reveal-wrap {
+    max-width: 680px;
+  }
+
+  .person-card {
+    padding: 16px 20px;
+    gap: 10px;
+  }
+
+  .person-hero {
+    padding: 10px 12px;
+  }
+
+  .person-hero-name {
+    font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+  }
+
+  .person-wishlist-section {
+    gap: 8px;
+  }
+
+  .person-wishlist-heading h3 {
+    font-size: 1.1rem;
+  }
+
+  .person-wishlist-section .wish-card {
+    padding: 8px 10px;
+  }
+
+  .person-complete-row {
+    margin-top: 12px;
+  }
+}
+
+@media (max-height: 760px) {
+  .site--person .site-header-inner {
+    min-height: 64px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .site--person .page-heading-block {
+    gap: 4px;
+  }
+
+  .site--person .page-heading-block .page-eyebrow {
+    display: none;
+  }
+
+  .site--person .page-heading-block .page-title {
+    font-size: 36px;
+  }
+
+  .site--person .page-heading-block .ornament-divider {
+    width: 84px;
+  }
+
+  .person-middle {
+    padding-top: 8px;
+  }
+
+  .person-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .person-card-header,
+  .person-wishlist-section {
+    gap: 12px;
+  }
+
+  .person-hero {
+    padding: 8px 10px;
+  }
+
+  .person-hero-name {
+    font-size: 44px;
+  }
+
+  .person-complete-row {
+    margin-top: 12px;
+  }
+
+  .person-wishlist-section .wish-card {
+    padding: 7px 9px;
+  }
+}
+
+@media (max-height: 660px) {
+  .site--person .page-heading-block .ornament-divider {
+    display: none;
+  }
+
+  .person-hero-name {
+    font-size: 36px;
+  }
+
+  .site--person .santa-drag-band,
+  .site--person .santa-drag-strip-placeholder {
+    height: 90px;
+    flex-basis: 90px;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 800px) {
+  .person-reveal-wrap {
+    max-width: 1000px;
+  }
+
+  .person-card {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .person-complete-row {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site--person .main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .site--person .page-heading-block .page-title {
+    font-size: 1.55rem;
+  }
+
+  .person-card {
+    padding: 14px 16px;
+  }
+
+  .completed-action {
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   End-game summary, reveal card & host choices
+   ========================================================================== */
+
+.endgame-dialog-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.endgame-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(217, 178, 107, 0.55);
+  background: #FFF8EC;
+  color: var(--text-on-cream);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.endgame-choice-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.endgame-choice-btn:focus-visible {
+  outline: 2px solid #D9B26B;
+  outline-offset: 2px;
+}
+
+.endgame-choice-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.endgame-choice-btn--reveal {
+  background: linear-gradient(135deg, #FFFBF3, #F8ECD2);
+  border-color: rgba(184, 138, 62, 0.72);
+}
+
+.endgame-choice-btn--secret {
+  background: #FFFFFF;
+  border-color: rgba(179, 32, 47, 0.35);
+}
+
+.endgame-choice-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-on-cream);
+}
+
+.endgame-choice-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.ended-card {
+  gap: var(--space-3);
+}
+
+.ended-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.ended-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFBF3;
+  border: 1px solid rgba(217, 178, 107, 0.45);
+  min-width: 0;
+}
+
+.ended-summary-item dt {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ended-summary-item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-on-cream);
+  overflow-wrap: anywhere;
+}
+
+.ended-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ended-retention-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ended-host-cleanup {
+  padding-top: 4px;
+  border-top: 1px solid rgba(217, 178, 107, 0.3);
+}
+
+.santa-reveal-card {
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  background: linear-gradient(135deg, #FFFBF3, #FBF0D6);
+  border-color: rgba(184, 138, 62, 0.75);
+}
+
+.santa-reveal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.santa-reveal-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  font-family: var(--font-display);
+  color: var(--text-on-cream);
+  line-height: 1.4;
+}
+
+.santa-reveal-text strong {
+  color: var(--color-cranberry);
+}
+
+@media (max-width: 640px) {
+  .ended-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ended-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   My Wishes: Join Welcome Banner
+   ========================================================================== */
+
+.join-welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFBF3, #FBF0D6);
+  border: 1px solid rgba(184, 138, 62, 0.65);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  color: var(--text-on-cream);
+}
+
+.join-welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.join-welcome-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F0D9A0, #D9B26B 55%, #B88A3E);
+  color: #1B2B26;
+  flex-shrink: 0;
+}
+
+.join-welcome-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1B2B26;
+  line-height: 1.45;
+}
+
+.join-welcome-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 43, 38, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: #1B2B26;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.join-welcome-close:hover {
+  background: #FFFFFF;
+}
+
+.join-welcome-close:focus-visible {
+  outline: 2px solid #D9B26B;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Game Tab: Compact Layout + Your Secret Santa Checklist
+   ========================================================================== */
+
+@media (min-width: 821px) {
+  .page-shell--game .main-content {
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+
+  .page-shell--game .page-section {
+    gap: 16px;
+  }
+
+  .page-shell--game .page-heading-block {
+    padding-top: 0;
+    gap: 6px;
+  }
+
+  .lobby-active-grid {
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .lobby-active-grid > .lobby-status-card,
+  .lobby-active-grid > .checklist-card {
+    padding: 20px 24px;
+    gap: 12px;
+  }
+}
+
+.lobby-wide-card {
+  grid-column: 1 / -1;
+}
+
+.lobby-ticket-strip,
+.lobby-ready-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 24px;
+}
+
+.lobby-ticket-strip-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ticket-box--compact {
+  flex-direction: row;
+  gap: 12px;
+  padding: 10px 22px;
+  flex-shrink: 0;
+}
+
+.ticket-box--compact .ticket-code {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+}
+
+.lobby-ticket-copy-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  .lobby-ticket-strip,
+  .lobby-ready-strip {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .ticket-box--compact {
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+  }
+}
+
+.checklist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checklist-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checklist-title {
+  font-size: 1.18rem;
+}
+
+.checklist-complete-pill {
+  padding: 3px 10px;
+  font-size: 0.75rem;
+}
+
+.checklist-progress-count {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-on-cream);
+  white-space: nowrap;
+}
+
+.checklist-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(217, 178, 107, 0.24);
+  overflow: hidden;
+}
+
+.checklist-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0D9A0, #D9B26B 55%, #B88A3E);
+  transition: width 260ms ease-out;
+}
+
+.checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklist-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #FFFBF3;
+  border: 1px solid rgba(217, 178, 107, 0.32);
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.checklist-step.is-done {
+  background: rgba(47, 125, 91, 0.06);
+  border-color: rgba(47, 125, 91, 0.22);
+}
+
+.checklist-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 138, 62, 0.72);
+  background: #FFFFFF;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.checklist-checkbox.is-checked {
+  background: #2F7D5B;
+  border-color: #2F7D5B;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .checklist-checkbox.is-checked svg {
+    animation: checklist-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes checklist-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.checklist-step-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist-step-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-on-cream);
+  line-height: 1.3;
+  transition: color 180ms ease-out;
+}
+
+.checklist-step.is-done .checklist-step-label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.checklist-step-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.checklist-skip-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-cranberry);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.checklist-skip-btn:hover:not(:disabled) {
+  color: var(--color-cranberry-hover);
+}
+
+.checklist-skip-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checklist-step-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(179, 32, 47, 0.28);
+  background: #FFFFFF;
+  color: var(--color-cranberry);
+  font-size: 0.79rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out,
+    opacity 150ms ease-out;
+}
+
+.checklist-step-btn:hover:not(:disabled) {
+  background: #FDF2F4;
+  border-color: var(--color-cranberry);
+  transform: translateY(-1px);
+}
+
+.checklist-step-btn--highlight {
+  background: linear-gradient(135deg, #B3202F, #94192A);
+  border-color: #94192A;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(179, 32, 47, 0.28);
+}
+
+.checklist-step-btn--highlight:hover:not(:disabled) {
+  background: linear-gradient(135deg, #94192A, #7A1423);
+  border-color: #7A1423;
+  color: #FFFFFF;
+}
+
+.checklist-step-btn:disabled {
+  background: #ECEEF0;
+  border-color: rgba(27, 43, 38, 0.14);
+  color: #7A8682;
+  opacity: 0.75;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.checklist-step-btn:focus-visible,
+.checklist-skip-btn:focus-visible {
+  outline: 2px solid #D9B26B;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .checklist-step {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .checklist-step-btn {
+    margin-left: 32px;
+  }
 }
