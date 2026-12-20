@@ -120,6 +120,6 @@ npm run build
 
 ## Demo
 
-[FILL IN: live URL]
+https://main.dt67ro65csob8.amplifyapp.com/
 
 [FILL IN: demo video link]
